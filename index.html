@@ -52,27 +52,89 @@ details.more[open] summary::before{content:"－ "}
 .lnk{display:inline-block;background:var(--ac);color:#111;font-weight:800;font-size:14px;text-decoration:none;padding:9px 14px;border-radius:12px}
 .lnk.ex{background:transparent;color:var(--tx);border:1.5px dashed var(--bd);font-weight:600}
 .tag.ch{cursor:pointer;border-style:dashed}
-#splash{position:fixed;inset:0;z-index:99;background:#fac038;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s}
-#splash.hide{opacity:0;visibility:hidden}
+#splash{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center}
+
+/* ===== polish v19 ===== */
+*{-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+#splash{background:radial-gradient(circle at 50% 40%,#ffd45e 0,#fac038 52%,#e8a81d 100%);transition:opacity .6s ease,transform .9s cubic-bezier(.4,0,.2,1),visibility .6s}
+#splash.hide{opacity:0;visibility:hidden;transform:scale(1.08)}
 .sp-in{text-align:center;color:#111;padding:0 20px}
-.sp-logo{height:96px;width:auto;border-radius:10px;opacity:0;transform:scale(.55) rotate(-8deg);animation:spLogo .85s cubic-bezier(.2,.9,.3,1.25) .15s forwards}
-.sp-name{font-weight:800;font-size:30px;letter-spacing:6px;margin-top:24px;opacity:0;transform:translateY(14px);animation:spUp .7s ease .8s forwards}
-.sp-line{height:3px;background:#111;width:0;margin:12px auto 0;animation:spLine .7s ease 1.2s forwards}
-.sp-sub{font-weight:700;font-size:12px;letter-spacing:3px;margin-top:12px;opacity:0;transform:translateY(8px);animation:spUp .7s ease 1.55s forwards}
+.sp-logo{height:96px;width:auto;border-radius:10px;opacity:0;transform:scale(.5) rotate(-10deg);animation:spLogo .9s cubic-bezier(.2,.9,.3,1.25) .15s forwards;filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}
+.sp-name{font-weight:800;font-size:clamp(20px,6.8vw,30px);letter-spacing:clamp(2px,1.3vw,6px);margin-top:24px;opacity:0;transform:translateY(14px);animation:spUp .7s ease .8s forwards;white-space:nowrap}
+.sp-name.lt{opacity:1;transform:none;animation:none}
+.sp-name .ch{display:inline-block;opacity:0;transform:translateY(20px) scale(.9);animation:spUp .5s cubic-bezier(.2,.8,.2,1) forwards}
+.sp-line{height:3px;background:#111;width:0;margin:12px auto 0;animation:spLine .7s cubic-bezier(.2,.8,.2,1) 1.35s forwards}
+.sp-sub{font-weight:700;font-size:12px;letter-spacing:3px;margin-top:12px;opacity:0;transform:translateY(8px);animation:spUp .7s ease 1.7s forwards}
+.sp-bar{position:absolute;left:50%;bottom:calc(64px + env(safe-area-inset-bottom,0px));width:min(150px,40vw);height:3px;border-radius:3px;background:rgba(17,17,17,.16);overflow:hidden;transform:translateX(-50%)}
+.sp-bar i{display:block;height:100%;width:0;background:#111;border-radius:3px;animation:spBar 2.9s cubic-bezier(.45,0,.2,1) forwards}
+.sp-hint{position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom,0px));text-align:center;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#111;opacity:0;animation:spHint .6s ease 1.6s forwards}
 @keyframes spLogo{to{opacity:1;transform:none}}
 @keyframes spUp{to{opacity:1;transform:none}}
 @keyframes spLine{to{width:min(300px,72vw)}}
-@media (prefers-reduced-motion:reduce){.sp-logo,.sp-name,.sp-sub,.sp-line{animation-duration:.01s;animation-delay:0s}}
+@keyframes spBar{to{width:100%}}
+@keyframes spHint{to{opacity:.55}}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+@keyframes view{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{40%{transform:scale(1.55) rotate(-10deg)}70%{transform:scale(.92)}}
+@keyframes float{50%{transform:translateY(-7px)}}
+@keyframes shine{0%,55%{left:-90px}100%{left:115%}}
+.rv{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d,0s)}
+.brand.rv{animation-name:drop}
+.rise{animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards}
+html.sp:not(.in) .rv,html.sp:not(.in) .rise{opacity:0;animation:none}
+section:not([hidden]){animation:view .4s cubic-bezier(.2,.8,.2,1)}
+.brand{position:relative;overflow:hidden}
+.brand::after{content:"";position:absolute;top:-10%;bottom:-10%;width:60px;left:-90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 7s ease-in-out 4s infinite;pointer-events:none}
+.card{transition:opacity .28s,transform .28s,box-shadow .2s}
+.card.out{opacity:0!important;transform:translateX(70px) scale(.95)!important}
+.item.real{border-left-color:var(--ok)}
+.price{white-space:nowrap}
+.top>div:first-child{min-width:0}
+.btn2,.lnk,.tag.ch,.btn{transition:transform .12s,background .2s,box-shadow .2s}
+.btn2:active,.lnk:active,.tag.ch:active{transform:scale(.93)}
+.btn2.pop{animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+.tag.real{background:rgba(31,138,76,.13);color:var(--ok);border-color:var(--ok);font-weight:800}
+.tag.dm{opacity:.65}
+.stats{display:flex;gap:10px;margin:0 0 14px}
+.stats>div{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px 6px 9px;text-align:center;box-shadow:var(--sh)}
+.stats b{display:block;font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{font-size:11px;color:var(--mu);font-weight:700;letter-spacing:.3px}
+.empty{text-align:center;padding:34px 18px 24px}
+.ei{font-size:48px;line-height:1.1;animation:float 3.2s ease-in-out infinite}
+.et{font-weight:800;font-size:18px;margin:10px 0 4px}
+.empty .tag.ch{margin:12px 4px 0;font-size:13px;padding:6px 12px}
+.empty .btn{max-width:320px;margin-left:auto;margin-right:auto;display:block}
+.chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.cb{position:relative;margin:0;display:inline-block}
+.cb input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}
+.cb span{display:inline-block;padding:9px 15px;border-radius:20px;border:1.5px solid var(--bd);font-size:14px;font-weight:700;color:var(--tx);transition:background .2s,transform .12s,border-color .2s}
+.cb input:checked+span{background:var(--ac);border-color:var(--ac);color:#111}
+.cb input:focus-visible+span{box-shadow:0 0 0 3px rgba(250,192,56,.5)}
+.cb:active span{transform:scale(.94)}
+.tabs button{position:relative;z-index:1}
+.tabs button.on{background:none}
+.tabs button.on i{animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
+.pill{position:absolute;left:8px;top:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:calc((100% - 16px - (var(--n,4) - 1)*4px)/var(--n,4));border-radius:14px;background:var(--ac);transform:translateX(calc(var(--i,0)*(100% + 4px)));transition:transform .42s cubic-bezier(.3,1.25,.4,1);z-index:0;box-shadow:0 3px 10px rgba(250,192,56,.45)}
+.bdg{position:absolute;top:1px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d92d2d;color:#fff;font-size:11px;line-height:18px;font-weight:800;display:none;text-align:center}
+.bdg.on{display:block;animation:pop .45s}
+#toast{transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .3s;opacity:0;border-left:5px solid var(--ac);pointer-events:none}
+#toast.show{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sp-in"><img class="sp-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAAB1AQMAAAC1RNtYAAAABlBMVEX6wDgRERHpaXGAAAAAbElEQVR42mP4jwoeMDAxoAPqiNDO5FERgiIHWRlhQABDlvn///8HRkNs4ERgme8HhhoWIsxhIkLNv2Eahkxk+fQPUvD+ZSFs1x+yXMjCQCuTGWjmHgY6uhnTPRBlBXAhpHyBVkaxjJYbAy0CAOGsM06NFpqkAAAAAElFTkSuQmCC" alt=""><div class="sp-name">AKSAMIT GLOBAL</div><div class="sp-line"></div><div class="sp-sub">SPECIAL MACHINERY EXPORT</div></div></div>
-<script>(function(){var s=document.getElementById("splash");if(!s)return;try{if(sessionStorage.getItem("sp")){s.remove();return}sessionStorage.setItem("sp","1")}catch(e){}var d=false;function h(){if(d)return;d=true;s.classList.add("hide");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},700)}s.onclick=h;setTimeout(h,3000)})();</script>
-<div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAAB1AQMAAAC1RNtYAAAABlBMVEX6wDgRERHpaXGAAAAAbElEQVR42mP4jwoeMDAxoAPqiNDO5FERgiIHWRlhQABDlvn///8HRkNs4ERgme8HhhoWIsxhIkLNv2Eahkxk+fQPUvD+ZSFs1x+yXMjCQCuTGWjmHgY6uhnTPRBlBXAhpHyBVkaxjJYbAy0CAOGsM06NFpqkAAAAAElFTkSuQmCC" alt="Aksamit Global"><div><div class="bn">AKSAMIT GLOBAL</div><div class="bs">SPECIAL MACHINERY EXPORT</div></div></div>
-<p class="sub">Powiadomi Cię, gdy pojawi się koparka, silnik, auto lub część, której szukasz.</p>
+<div id="splash"><div class="sp-in"><img class="sp-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAAB1AQMAAAC1RNtYAAAABlBMVEX6wDgRERHpaXGAAAAAbElEQVR42mP4jwoeMDAxoAPqiNDO5FERgiIHWRlhQABDlvn///8HRkNs4ERgme8HhhoWIsxhIkLNv2Eahkxk+fQPUvD+ZSFs1x+yXMjCQCuTGWjmHgY6uhnTPRBlBXAhpHyBVkaxjJYbAy0CAOGsM06NFpqkAAAAAElFTkSuQmCC" alt=""><div class="sp-name">AKSAMIT GLOBAL</div><div class="sp-line"></div><div class="sp-sub">SPECIAL MACHINERY EXPORT</div></div><div class="sp-bar"><i></i></div><div class="sp-hint">DOTKNIJ, ABY POMINĄĆ</div></div>
+<script>(function(){var s=document.getElementById("splash"),H=document.documentElement;if(!s)return;try{if(sessionStorage.getItem("sp")){s.remove();return}sessionStorage.setItem("sp","1")}catch(e){}
+H.className+=" sp";var n=s.querySelector(".sp-name");if(n){var t=n.textContent;n.textContent="";n.className+=" lt";for(var i=0;i<t.length;i++){var c=document.createElement("span");c.className="ch";c.textContent=t.charAt(i)===" "?" ":t.charAt(i);c.style.animationDelay=(0.75+i*0.05)+"s";n.appendChild(c)}}
+var d=false;function h(){if(d)return;d=true;H.className+=" in";s.classList.add("hide");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},950)}s.onclick=h;setTimeout(h,3300)})();</script>
+<div class="brand rv"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAAB1AQMAAAC1RNtYAAAABlBMVEX6wDgRERHpaXGAAAAAbElEQVR42mP4jwoeMDAxoAPqiNDO5FERgiIHWRlhQABDlvn///8HRkNs4ERgme8HhhoWIsxhIkLNv2Eahkxk+fQPUvD+ZSFs1x+yXMjCQCuTGWjmHgY6uhnTPRBlBXAhpHyBVkaxjJYbAy0CAOGsM06NFpqkAAAAAElFTkSuQmCC" alt="Aksamit Global"><div><div class="bn">AKSAMIT GLOBAL</div><div class="bs">SPECIAL MACHINERY EXPORT</div></div></div>
+<p class="sub rv" style="--d:.1s">Powiadomi Cię, gdy pojawi się koparka, silnik, auto lub część, której szukasz.</p>
+<div class="stats rv" style="--d:.15s"><div><b id="s1">0</b><span>ALERTÓW</span></div><div><b id="s2">0</b><span>PASUJE</span></div><div><b id="s3">0</b><span>⭐ ULUBIONE</span></div></div>
 
 <section id="v-alerts">
-<div class="card">
+<div class="card rv" style="--d:.28s">
 <div class="t" style="font-size:18px">🔎 Czego szukasz?</div>
 <div class="m" style="margin-top:2px">Wszystko jest opcjonalne. Zostaw puste to, co Cię nie obchodzi.</div>
 <input type="hidden" id="cat" value=""><label>Nazwa, model lub numer części</label><input id="model" placeholder="np. CAT 320, turbosprężarka Audi A4"><div class="m" style="margin-top:8px">Na próbę: <span class="tag ch" onclick="ex('CAT 320')">CAT 320</span><span class="tag ch" onclick="ex('Volvo')">Volvo</span><span class="tag ch" onclick="ex('Komatsu')">Komatsu</span><span class="tag ch" onclick="ex('koparka')">koparka</span><span class="tag ch" onclick="ex('Hitachi')">Hitachi</span></div>
@@ -90,9 +152,9 @@ details.more[open] summary::before{content:"－ "}
 
 <section id="v-feed" hidden>
 <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="m">Ogłoszenia pasujące do Twoich alertów</span><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn2" onclick="simulate()">Symuluj nowe</button><button class="btn2" id="clr" onclick="clearAll()">🗑 Usuń wszystkie</button></div></div>
-<div class="card row" style="align-items:center"><div><select id="sort" onchange="render()"><option value="n">Najnowsze</option><option value="p">Najtańsze</option><option value="y">Najnowszy rocznik</option><option value="h">Najmniejszy przebieg</option></select></div><label class="chk" style="margin:0;border:0;flex:none;white-space:nowrap;color:var(--tx)"><input type="checkbox" id="favo" onchange="render()">⭐ tylko</label></div>
+<div class="card"><select id="sort" onchange="render()"><option value="n">Najnowsze</option><option value="p">Najtańsze</option><option value="y">Najnowszy rocznik</option><option value="h">Najmniejszy przebieg</option></select><div class="chips"><label class="cb"><input type="checkbox" id="favo" onchange="render()"><span>⭐ Ulubione</span></label><label class="cb"><input type="checkbox" id="realo" onchange="render()"><span>✅ Prawdziwe</span></label></div></div>
 <div id="feed"></div>
-<div class="demo">Podgląd z przykładowymi ogłoszeniami. Prawdziwe oferty przychodzą jako powiadomienia z serwera (zakładka Ustawienia).<br><button class="btn2" style="margin-top:8px" onclick="restoreAll()">Przywróć usunięte</button></div>
+<div class="demo">Ogłoszenia ze znacznikiem ✅ są prawdziwe (sprawdzone 27.11) – kliknij „Otwórz ogłoszenie”. Reszta to przykłady. Nowe oferty z portali przychodzą jako powiadomienia z serwera (Ustawienia).<br><button class="btn2" style="margin-top:8px" onclick="restoreAll()">Przywróć usunięte</button></div>
 </section>
 
 <section id="v-team" hidden><div class="card"><div class="t">Alerty zespołu</div><div class="m" id="tinfo"></div></div><div id="team"></div></section>
@@ -105,7 +167,7 @@ details.more[open] summary::before{content:"－ "}
 </section>
 
 <div id="toast"></div>
-<nav class="tabs"><button class="on" data-v="alerts"><i>🔔</i>Alerty</button><button data-v="feed"><i>🚜</i>Ogłoszenia</button><button data-v="src"><i>⚙️</i>Ustawienia</button></nav>
+<nav class="tabs"><span class="pill" id="pill"></span><button class="on" data-v="alerts"><i>🔔</i>Alerty</button><button data-v="feed"><i>🚜</i>Ogłoszenia<b class="bdg" id="bf"></b></button><button data-v="src"><i>⚙️</i>Ustawienia</button></nav>
 
 <script>
 var SRC=["Mascus","Machineryline","Tradus","Mobile.de","Kleyntjes","Marktplaats","OLX.pl","Otomoto","Truck1","sprzedajemy.pl"];
@@ -118,38 +180,55 @@ var POOL=[
 ["Volvo XC60 D4",18900,"Polska",2016,168000,"Otomoto","Samochody"],["VW Transporter T6",24500,"Niemcy",2018,132000,"Mobile.de","Samochody"],["Ford Ranger 2.2",21000,"Belgia",2017,155000,"Tradus","Samochody"],
 ["Turbosprężarka Audi A4 2.0 TDI",320,"Polska",2015,0,"OLX.pl","Części do aut"],["Skrzynia biegów BMW 320d",1150,"Niemcy",2014,0,"Mobile.de","Części do aut"],
 ["Pompa hydrauliczna Hitachi ZX130",2400,"Włochy",2015,0,"Machineryline","Części do koparek"],["Łyżka 600 mm CAT 308",980,"Niemcy",2017,0,"Mascus","Części do koparek"],["Gąsienice gumowe JCB 8018",1450,"Belgia",2016,0,"Tradus","Części do koparek"],
-["CAT 336 GC",78000,"Niemcy",2018,5200,"Mascus"],["Komatsu PC200-8",36000,"Polska",2014,10200,"OLX.pl"],["Volvo EC210B",33500,"Szwecja",2013,11800,"Mascus"],["Hyundai R220LC-9",44000,"Holandia",2017,6100,"Marktplaats"],["Doosan DX225LC",39000,"Francja",2016,7400,"Machineryline"],["Liebherr R 920",56000,"Niemcy",2015,9000,"Mascus"],["Kubota KX080-4",42000,"Włochy",2018,2900,"Tradus"],["CAT 320 GC",41500,"Polska",2019,4800,"Otomoto"],
-["Koparka gąsienicowa Volvo EC300 DL",55300,"Polska",0,0,"sprzedajemy.pl","Koparki","https://sprzedajemy.pl/koparka-gasienicowa-volvo-ec300-dl-zator-4-6bea9f-nr74017946"],
-["Minikoparka gąsienicowa JCB 8008 CTS",16500,"Polska",0,0,"sprzedajemy.pl","Koparki","https://sprzedajemy.pl/minikoparka-gasienicowa-jcb-8008-cts-zator-4-6bea9f-nr67095687"],
-["PowerTilt ze szybkozłączem + łyżka kopiąca do Takeuchi zestaw",1400,"Polska",0,0,"sprzedajemy.pl","Części do koparek","https://sprzedajemy.pl/powertilt-ze-szybkozlaczem-lyzka-kopiaca-do-takeuchi-zestaw-mszana-dolna-4-6bea9f-nr74082242"]];
+["CAT 336 GC",78000,"Niemcy",2018,5200,"Mascus"],["Komatsu PC200-8",36000,"Polska",2014,10200,"OLX.pl"],["Volvo EC210B",33500,"Szwecja",2013,11800,"Mascus"],["Hyundai R220LC-9",44000,"Holandia",2017,6100,"Marktplaats"],["Doosan DX225LC",39000,"Francja",2016,7400,"Machineryline"],["Liebherr R 920",56000,"Niemcy",2015,9000,"Mascus"],["Kubota KX080-4",42000,"Włochy",2018,2900,"Tradus"],["CAT 320 GC",41500,"Polska",2019,4800,"Otomoto"]];
+var REAL=[
+["Caterpillar 320GC",519900,"Polska",2020,400,"Otomoto","Koparki","https://www.otomoto.pl/maszyny-budowlane/oferta/caterpillar-320gc-ID6GA82T.html",1,"Łochów","cena bez osprzętu"],
+["Komatsu PC 210LC",459900,"Polska",2021,0,"Otomoto","Koparki","https://www.otomoto.pl/maszyny-budowlane/oferta/komatsu-pc-210lc-ID6GA8x8.html",1,"Łochów","cena bez osprzętu"],
+["Komatsu PC 240 NLC-11 (z Niemiec)",389000,"Polska",2018,3050,"Otomoto","Koparki","https://www.otomoto.pl/oferta/komatsu-pc-240-nlc-11-2018-rok-3050-mth-z-niemiec-super-stan-26-ton-dluzszy-zasieg-210-290-pc240-pc210-324-326-323-cat-250-volvo-ID6I5NU3.html",1,"Strzyżew","na eksport (+23% VAT w PL)"],
+["Koparka gąsienicowa Volvo EC300 DL",238000,"Polska",2012,10100,"sprzedajemy.pl","Koparki","https://sprzedajemy.pl/koparka-gasienicowa-volvo-ec300-dl-zator-4-6bea9f-nr74017946",1,"Zator","do negocjacji"],
+["Minikoparka gąsienicowa JCB 8008 CTS",71000,"Polska",2019,800,"sprzedajemy.pl","Koparki","https://sprzedajemy.pl/minikoparka-gasienicowa-jcb-8008-cts-zator-4-6bea9f-nr67095687",1,"Zator","cena netto"],
+["PowerTilt z szybkozłączem + łyżka do Takeuchi (zestaw)",6000,"Polska",2026,0,"sprzedajemy.pl","Części do koparek","https://sprzedajemy.pl/powertilt-ze-szybkozlaczem-lyzka-kopiaca-do-takeuchi-zestaw-mszana-dolna-4-6bea9f-nr74082242",1,"Mszana Dolna","netto + VAT"]];
 var EX={"Silnik Volvo D13":{f:"Diesel",hp:460},"Silnik BMW N47 2.0d":{f:"Diesel",hp:143},"Silnik Perkins 1104":{f:"Diesel",hp:100},"Volvo XC60 D4":{f:"Diesel",hp:190},"VW Transporter T6":{f:"Diesel",hp:150},"Ford Ranger 2.2":{f:"Diesel",hp:160},"Turbosprężarka Audi A4 2.0 TDI":{oem:"03G253010J"},"Skrzynia biegów BMW 320d":{oem:"GS6-53DZ"},"Pompa hydrauliczna Hitachi ZX130":{oem:"9195237",st:"Nowe"},"Łyżka 600 mm CAT 308":{oem:"CAT-308-B600",st:"Nowe"},"Gąsienice gumowe JCB 8018":{oem:"JCB-8018-RT",st:"Nowe"}};
-var S={alerts:[],off:{},fav:{},del:{},name:"",rate:4.3,feed:POOL.map(function(p){return mk(p,false)})};
+var S={alerts:[],off:{},fav:{},del:{},name:"",rate:4.3,feed:REAL.concat(POOL).map(function(p){return mk(p,false)})};
 try{var raw=localStorage.getItem("ka");if(raw){var o=JSON.parse(raw);S.alerts=o.alerts||[];S.off=o.off||{};S.fav=o.fav||{};S.del=o.del||{};S.name=o.name||"";S.rate=o.rate||4.3}}catch(e){}
 function save(){try{localStorage.setItem("ka",JSON.stringify({alerts:S.alerts,off:S.off,fav:S.fav,del:S.del,name:S.name,rate:S.rate}))}catch(e){}sync();ghMaybe()}
 var DB=null,UID=null,TEAM=[];
 function sync(){if(!DB||!UID)return;try{DB.doc("team/"+UID).set({name:S.name||"Bez imienia",alerts:S.alerts}).catch(function(){})}catch(e){}}
-function mk(p,n){var x=EX[p[0]]||{};return{t:p[0],p:p[1],c:p[2],y:p[3],h:p[4],s:p[5],k:p[6]||"Koparki",st:x.st||"Używane",f:x.f||"",hp:x.hp||0,oem:x.oem||"",u:p[7]||"",n:n}}
+function mk(p,n){var x=EX[p[0]]||{};return{t:p[0],p:p[8]?Math.round(p[1]/4.3):p[1],pl:p[8]?p[1]:0,c:p[2],y:p[3],h:p[4],s:p[5],k:p[6]||"Koparki",st:x.st||"Używane",f:x.f||"",hp:x.hp||0,oem:x.oem||"",u:p[7]||"",lc:p[9]||"",nt:p[10]||"",n:n}}
+function eur(l){return l.pl?l.pl/S.rate:l.p}
+function pr(l){return l.pl?fmt(l.pl)+' zł':fmt(l.p)+' €'}
+var POP="",AN=0;
+function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 function un(k){return k==="Koparki"?"mth":k?"km":"mth/km"}
 function $(i){return document.getElementById(i)}
 function addAlert(){var m=$("model").value.trim();var cv=$("country").value.trim();if(cv&&!EUC.some(function(c){return c[0].toLowerCase()===cv.toLowerCase()})){toast("Wybierz kraj z listy");return}
 S.alerts.push({k:$("cat").value,m:m,p:+$("price").value||0,y:+$("year").value||0,h:+$("hours").value||0,c:(EUC.filter(function(c){return c[0].toLowerCase()===cv.toLowerCase()})[0]||[""])[0],st:$("st").value,f:$("fuel").value,hp:+$("hp").value||0,oem:$("oem").value.trim()});
-["model","price","year","hours","hp","oem","country","st","fuel"].forEach(function(i){$(i).value=""});save();render();toast("Alert dodany ✓")}
+["model","price","year","hours","hp","oem","country","st","fuel"].forEach(function(i){$(i).value=""});save();render();stagger($("alerts"));buzz(15);toast("Alert dodany ✓")}
 function delAlert(i){S.alerts.splice(i,1);save();render()}
 function match(l,a){var w=a.m.toLowerCase().split(/\s+/);var t=l.t.toLowerCase();
-return a.on!==false&&(!a.k||l.k===a.k)&&w.every(function(x){return t.indexOf(x)>-1})&&(!a.p||l.p<=a.p)&&(!a.y||l.y>=a.y)&&(!a.h||l.h<=a.h)&&(!a.c||l.c===a.c)&&(!a.st||l.st===a.st)&&(!a.f||l.f===a.f)&&(!a.hp||l.hp>=a.hp)&&(!a.oem||(l.oem||"").toLowerCase().replace(/[\s-]/g,"").indexOf(a.oem.toLowerCase().replace(/[\s-]/g,""))>-1)&&!S.off[l.s]}
+return a.on!==false&&(!a.k||l.k===a.k)&&w.every(function(x){return t.indexOf(x)>-1})&&(!a.p||eur(l)<=a.p)&&(!a.y||l.y>=a.y)&&(!a.h||l.h<=a.h)&&(!a.c||l.c===a.c)&&(!a.st||l.st===a.st)&&(!a.f||l.f===a.f)&&(!a.hp||l.hp>=a.hp)&&(!a.oem||(l.oem||"").toLowerCase().replace(/[\s-]/g,"").indexOf(a.oem.toLowerCase().replace(/[\s-]/g,""))>-1)&&!S.off[l.s]}
 function fmt(n){return n.toLocaleString("pl-PL")}
+function inFeed(l){return S.alerts.some(function(a){return match(l,a)})&&!S.del[kf(l)]}
+function shown(l){return inFeed(l)&&(!$("favo").checked||S.fav[kf(l)])&&(!$("realo").checked||!!l.u)}
+function empty(ic,tt,tx,extra){return '<div class="empty"><div class="ei">'+ic+'</div><div class="et">'+tt+'</div><div class="m">'+tx+'</div>'+(extra||'')+'</div>'}
+function card(l){var i=S.feed.indexOf(l),k=kf(l);var sub=l.pl?'≈ '+fmt(Math.round(l.pl/S.rate))+' €':'≈ '+fmt(Math.round(l.p*S.rate))+' zł';
+return '<div class="card item'+(l.u?' real':'')+'" id="c'+i+'"><div class="top"><div><div class="t">'+esc(l.t)+'</div><div class="m">'+l.k+' · '+(l.lc?esc(l.lc)+', ':'')+l.c+' · '+l.s+'</div></div><div style="text-align:right"><div class="price">'+pr(l)+'</div><div class="m">'+sub+'</div></div></div>'+(l.y?'<span class="tag">'+l.y+'</span>':'')+(l.h?'<span class="tag">'+fmt(l.h)+' '+un(l.k)+'</span>':'')+'<span class="tag">'+l.st+'</span>'+(l.f?'<span class="tag">'+l.f+'</span>':'')+(l.hp?'<span class="tag">'+l.hp+' KM</span>':'')+(l.oem?'<span class="tag">OEM '+l.oem+'</span>':'')+(l.nt?'<span class="tag">'+esc(l.nt)+'</span>':'')+(l.n?'<span class="tag new">NOWE</span>':'')+(l.u?'<span class="tag real">✅ PRAWDZIWE · sprawdzone 27.11</span>':'<span class="tag dm">PRZYKŁAD</span>')+'<div style="margin:10px 0 2px">'+lnk(l)+'</div><button class="btn2'+(POP===k?' pop':'')+'" style="float:right;margin-top:-2px" onclick="fav('+i+')">'+(S.fav[k]?'⭐':'☆')+'</button><button class="btn2" style="float:right;margin:-2px 6px 0 0" onclick="delL('+i+')">🗑 Usuń</button><div style="clear:both"></div></div>'}
+function hv(l){return l.h||1e12}
 function render(){
 $("alerts").innerHTML=S.alerts.length?S.alerts.map(function(a,i){var c=S.feed.filter(function(l){return match(l,a)}).length;
 return '<div class="card item"><div class="top"><div><div class="t">'+esc(a.m||a.oem||'Wszystko')+'</div><div class="m">'+(a.p?'do '+fmt(a.p)+' €':'dowolna cena')+' · '+(a.c||'Europa')+'</div>'+
 (a.y?'<span class="tag">od '+a.y+'</span>':'')+(a.h?'<span class="tag">do '+fmt(a.h)+' '+un(a.k)+'</span>':'')+(a.st?'<span class="tag">'+a.st+'</span>':'')+(a.f?'<span class="tag">'+a.f+'</span>':'')+(a.hp?'<span class="tag">od '+a.hp+' KM</span>':'')+(a.oem?'<span class="tag">OEM '+esc(a.oem)+'</span>':'')+'<span class="tag new">'+c+' pasuje</span></div>'+
-'<div style="display:flex;flex-direction:column;gap:6px"><button class="btn2" onclick="togAlert('+i+')">'+(a.on===false?'Wznów':'Pauza')+'</button><button class="btn2" onclick="delAlert('+i+')">Usuń</button></div></div></div>'}).join(""):'<div class="m" style="text-align:center;padding:20px">Brak alertów. Dodaj pierwszy powyżej.</div>';
-var f=S.feed.filter(function(l){return S.alerts.some(function(a){return match(l,a)})&&!S.del[kf(l)]&&(!$("favo").checked||S.fav[kf(l)])});var sk=$("sort").value;if(sk!=="n")f.sort(function(a,b){return sk==="y"?b.y-a.y:a[sk]-b[sk]});
-$("feed").innerHTML=f.length?f.map(function(l){return '<div class="card item"><div class="top"><div><div class="t">'+esc(l.t)+'</div><div class="m">'+l.k+' · '+l.c+' · '+l.s+'</div></div><div style="text-align:right"><div class="price">'+fmt(l.p)+' €</div><div class="m">≈ '+fmt(Math.round(l.p*S.rate))+' zł</div></div></div>'+(l.y?'<span class="tag">'+l.y+'</span>':'')+(l.h?'<span class="tag">'+fmt(l.h)+' '+un(l.k)+'</span>':'')+'<span class="tag">'+l.st+'</span>'+(l.f?'<span class="tag">'+l.f+'</span>':'')+(l.hp?'<span class="tag">'+l.hp+' KM</span>':'')+(l.oem?'<span class="tag">OEM '+l.oem+'</span>':'')+(l.n?'<span class="tag new">NOWE</span>':'')+(l.u?'<span class="tag new">PRAWDZIWE OGŁOSZENIE</span>':'')+'<div style="margin:10px 0 2px">'+lnk(l)+'</div><button class="btn2" style="float:right;margin-top:-2px" onclick="fav('+S.feed.indexOf(l)+')">'+(S.fav[kf(l)]?'⭐':'☆')+'</button><button class="btn2" style="float:right;margin:-2px 6px 0 0" onclick="delL('+S.feed.indexOf(l)+')">🗑 Usuń</button><div style="clear:both"></div></div>'}).join(""):'<div class="m" style="text-align:center;padding:20px">Nic nie pasuje. Dodaj alert lub poluzuj kryteria.</div>';
+'<div style="display:flex;flex-direction:column;gap:6px"><button class="btn2" onclick="togAlert('+i+')">'+(a.on===false?'Wznów':'Pauza')+'</button><button class="btn2" onclick="delAlert('+i+')">Usuń</button></div></div></div>'}).join(""):empty('🔔','Nie masz jeszcze alertów','Wpisz model powyżej albo dodaj od razu jeden z nich:','<div><span class="tag ch" onclick="quick(\'CAT 320\')">＋ CAT 320</span><span class="tag ch" onclick="quick(\'Komatsu\')">＋ Komatsu</span><span class="tag ch" onclick="quick(\'Volvo\')">＋ Volvo</span><span class="tag ch" onclick="quick(\'JCB\')">＋ JCB</span><span class="tag ch" onclick="quick(\'koparka\')">＋ koparka</span></div><button class="btn" onclick="demoStart()">⚡ Dodaj 3 alerty na próbę</button>');
+var all=S.feed.filter(inFeed);var f=S.feed.filter(shown);var sk=$("sort").value;if(sk!=="n")f.sort(function(a,b){return sk==="y"?b.y-a.y:sk==="p"?eur(a)-eur(b):hv(a)-hv(b)});
+$("feed").innerHTML=f.length?f.map(card).join(""):(!S.alerts.length?empty('🚜','Najpierw dodaj alert','Ogłoszenia pojawią się tu, gdy coś będzie pasować do Twoich wyszukiwań.','<button class="btn" onclick="go(\'alerts\')">＋ Dodaj alert</button>'):(all.length?empty('⭐','Nic tu nie ma przy tych filtrach','Wyłącz filtr „Ulubione” lub „Prawdziwe”, żeby zobaczyć resztę.'):empty('🔍','Nic nie pasuje','Poluzuj kryteria (cena, rocznik) albo dodaj inny alert.')));
+cnt("s1",S.alerts.length);cnt("s2",all.length);cnt("s3",S.feed.filter(function(l){return S.fav[kf(l)]}).length);
+try{var bg=$("bf");bg.textContent=all.length>99?"99+":String(all.length);if(all.length)bg.classList.add("on");else bg.classList.remove("on")}catch(e){}
 renderTeam();showExp();$("srcs").innerHTML=SRC.map(function(s){return '<label class="chk" style="margin:0;color:var(--tx);font-size:16px"><input type="checkbox" '+(S.off[s]?'':'checked')+' onchange="tg(\''+s+'\')">'+s+'</label>'}).join("")}
 function catChange(){var k=$("cat").value,p=k.indexOf("Części")===0;var ph={"":"np. CAT 320, silnik Perkins, turbosprężarka","Koparki":"np. CAT 320, Volvo EC220","Silniki":"np. Perkins 1104, Volvo D13","Samochody":"np. VW Transporter","Części do aut":"np. turbosprężarka Audi A4","Części do koparek":"np. pompa hydrauliczna Hitachi"};
 $("hw").style.visibility=p?"hidden":"visible";if(p)$("hours").value="";var e=k==="Silniki"||k==="Samochody"||k==="";$("fw").style.display=e?"":"none";$("pw").style.display=e?"":"none";$("ow").style.display=(p||k==="")?"":"none";if(!e){$("fuel").value="";$("hp").value=""}if(!p&&k!=="")$("oem").value="";$("hl").textContent=k==="Koparki"?"Motogodziny maks.":k===""?"Przebieg / mth maks.":"Przebieg maks. (km)";$("hours").placeholder=k==="Koparki"?"8000":"150000";$("model").placeholder=ph[k]}
-function delL(i){var l=S.feed[i];if(!l)return;S.del[kf(l)]=1;save();render();toast("Ogłoszenie usunięte")}
-var cT=0;function clearAll(){var b=$("clr");if(!cT){cT=setTimeout(function(){cT=0;b.textContent="🗑 Usuń wszystkie"},3000);b.textContent="Na pewno? Kliknij ponownie";return}clearTimeout(cT);cT=0;b.textContent="🗑 Usuń wszystkie";var n=0;S.feed.forEach(function(l){if(S.alerts.some(function(a){return match(l,a)})&&!S.del[kf(l)]&&(!$("favo").checked||S.fav[kf(l)])){S.del[kf(l)]=1;n++}});save();render();toast(n?"Usunięto ogłoszenia: "+n:"Nie ma czego usuwać")}
+function delL(i){var l=S.feed[i];if(!l)return;var fin=function(){S.del[kf(l)]=1;save();render();toast("Ogłoszenie usunięte")};var el=$("c"+i);buzz(12);if(el&&el.classList){el.classList.add("out");setTimeout(fin,260)}else fin()}
+var cT=0;function clearAll(){var b=$("clr");if(!cT){cT=setTimeout(function(){cT=0;b.textContent="🗑 Usuń wszystkie"},3000);b.textContent="Na pewno? Kliknij ponownie";return}clearTimeout(cT);cT=0;b.textContent="🗑 Usuń wszystkie";var n=0;S.feed.forEach(function(l){if(shown(l)){S.del[kf(l)]=1;n++}});
+var kids=$("feed").children||[];for(var i=0;i<kids.length;i++)if(kids[i].classList)kids[i].classList.add("out");buzz(20);setTimeout(function(){save();render();toast(n?"Usunięto ogłoszenia: "+n:"Nie ma czego usuwać")},n?280:0)}
 function restoreAll(){S.del={};save();render();toast("Przywrócono usunięte")}
 var GH="";try{GH=localStorage.getItem("kgh")||""}catch(e){}
 var lastSync="",syncT=0;
@@ -167,15 +246,23 @@ function ghConnect(){var v=$("ghc").value.trim();if(!v){toast("Wklej kod połąc
 function ghOff(){GH="";try{localStorage.removeItem("kgh")}catch(e){}ghStat("Rozłączono. Alerty zostają tylko na tym telefonie.")}
 var DOM={"Mobile.de":"mobile.de","OLX.pl":"olx.pl","Otomoto":"otomoto.pl","Mascus":"mascus.com","Machineryline":"machineryline.info","Tradus":"tradus.com","Marktplaats":"marktplaats.nl","Kleyntjes":"kleyntjes.com","Truck1":"truck1.eu","sprzedajemy.pl":"sprzedajemy.pl"};
 function ex(v){$("model").value=v;$("model").focus()}
+function mkAlert(m){return{k:"",m:m,p:0,y:0,h:0,c:"",st:"",f:"",hp:0,oem:""}}
+function quick(m){S.alerts.push(mkAlert(m));save();render();stagger($("alerts"));buzz(15);toast("Alert „"+m+"” dodany ✓")}
+function demoStart(){["CAT 320","Komatsu","Volvo"].forEach(function(m){S.alerts.push(mkAlert(m))});save();render();go("feed");buzz([20,40,20]);toast("Dodano 3 alerty – oto ogłoszenia 🚜")}
+function stagger(el,base){if(!el||!el.children)return;var k=el.children;for(var i=0;i<k.length&&i<12;i++){var c=k[i];c.classList.remove("rise");void c.offsetWidth;c.style.animationDelay=((base||0)+i*55)+"ms";c.classList.add("rise")}}
+function cnt(id,v){var e=$(id);if(!e)return;var from=+e._v||0;e._v=v;var k0=e._k=(e._k||0)+1;
+var red=false;try{red=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches)}catch(x){}
+if(from===v||red||typeof requestAnimationFrame!=="function"){e.textContent=String(v);return}
+var t0=0;function st(ts){if(e._k!==k0)return;if(!t0)t0=ts;var q=Math.min(1,(ts-t0)/550);e.textContent=String(Math.round(from+(v-from)*(1-Math.pow(1-q,3))));if(q<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
 function lnk(l){if(l.u&&/^https:\/\//.test(l.u))return '<a class="lnk" href="'+esc(l.u)+'" target="_blank" rel="noopener">🔗 Otwórz ogłoszenie</a>';
 var d=DOM[l.s]||"";return '<a class="lnk ex" href="https://www.google.com/search?q='+encodeURIComponent(l.t+(d?" site:"+d:""))+'" target="_blank" rel="noopener">🔎 Szukaj tego na '+esc(l.s)+' (przykład)</a>'}
 function kf(l){return l.t+"|"+l.s+"|"+l.p}
-function fav(i){var k=kf(S.feed[i]);if(S.fav[k])delete S.fav[k];else S.fav[k]=1;save();render()}
+function fav(i){var k=kf(S.feed[i]);if(S.fav[k])delete S.fav[k];else{S.fav[k]=1;POP=k;buzz(15)}save();render();POP=""}
 function togAlert(i){S.alerts[i].on=(S.alerts[i].on===false);save();render()}
 function setName(v){S.name=v;save()}
 function setRate(v){S.rate=+v||4.3;save();render()}
 function renderTeam(){$("tinfo").textContent=DB?"Każdy wpisuje alerty u siebie, a tutaj widać wszystkich.":"Podgląd zespołu działa po otwarciu udostępnionego linku z kontem Claude.";
-$("team").innerHTML=TEAM.length?TEAM.map(function(m){var me=m.id===UID;return '<div class="card"><div class="t">'+esc(String(m.name||"Bez imienia"))+(me?' (Ty)':'')+'</div>'+(m.alerts.length?m.alerts.map(function(a){return '<div class="chk" style="display:block"><b>'+esc(String(a.m||a.oem||"Wszystko"))+'</b> <span class="m">'+esc(String(a.k||""))+(a.p?' · do '+fmt(+a.p||0)+' €':'')+(a.on===false?' · ⏸':'')+'</span></div>'}).join(""):'<div class="m">Brak alertów</div>')+'</div>'}).join(""):'<div class="m" style="text-align:center;padding:20px">Nikt jeszcze nie dodał alertów.</div>'}
+$("team").innerHTML=TEAM.length?TEAM.map(function(m){var me=m.id===UID;return '<div class="card"><div class="t">'+esc(String(m.name||"Bez imienia"))+(me?' (Ty)':'')+'</div>'+(m.alerts.length?m.alerts.map(function(a){return '<div class="chk" style="display:block"><b>'+esc(String(a.m||a.oem||"Wszystko"))+'</b> <span class="m">'+esc(String(a.k||""))+(a.p?' · do '+fmt(+a.p||0)+' €':'')+(a.on===false?' · ⏸':'')+'</span></div>'}).join(""):'<div class="m">Brak alertów</div>')+'</div>'}).join(""):empty("👥","Nikt jeszcze nie dodał alertów","Gdy ktoś z zespołu doda alert, zobaczysz go tutaj.")}
 function topic(){var t="";try{t=localStorage.getItem("kt")||""}catch(e){}if(!t){t="aksamit-"+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6);try{localStorage.setItem("kt",t)}catch(e){}}return t}
 function expJson(){return JSON.stringify({name:S.name||"Bez imienia",topic:topic(),alerts:S.alerts.filter(function(a){return a.on!==false}).map(function(a){return{category:a.k||"",query:a.m||"",max_price_eur:a.p||0,min_year:a.y||0,max_hours_or_km:a.h||0,country:a.c||"",country_code:((EUC.filter(function(c){return c[0]===a.c})[0])||["",""])[1],condition:a.st||"",fuel:a.f||"",min_hp:a.hp||0,oem:a.oem||""}})},null,2)}
 function showExp(){$("exp").value=expJson();$("tp").textContent=topic()}
@@ -185,10 +272,17 @@ $("cl").innerHTML=EUC.map(function(c){return '<option value="'+c[0]+'">'}).join(
 function tg(s){S.off[s]=!S.off[s];save();render()}
 function esc(s){return s.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 function simulate(){var p=POOL[Math.floor(Math.random()*POOL.length)];var l=mk([p[0],Math.round(p[1]*(0.85+Math.random()*0.2)/100)*100,p[2],p[3],p[4],p[5],p[6],p[7]],true);
-S.feed.unshift(l);render();if(S.alerts.some(function(a){return match(l,a)}))toast("🔔 Nowa: "+l.t+" – "+fmt(l.p)+" € ("+l.c+")");else toast("Nowe ogłoszenie nie pasuje do alertów")}
+S.feed.unshift(l);render();stagger($("feed"));buzz([30,50,30]);if(S.alerts.some(function(a){return match(l,a)}))toast("🔔 Nowa: "+l.t+" – "+fmt(l.p)+" € ("+l.c+")");else toast("Nowe ogłoszenie nie pasuje do alertów")}
 var tm;function toast(t){var e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(tm);tm=setTimeout(function(){e.classList.remove("show")},2600)}
-document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".tabs button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");["alerts","feed","team","src"].forEach(function(v){$("v-"+v).hidden=v!==b.dataset.v});window.scrollTo(0,0)}});
-$("uname").value=S.name;$("rate").value=S.rate;catChange();render();ghStat(ghInfo()?"Połączono z "+ghInfo().repo:"Nie połączono (alerty zostają tylko na tym telefonie).");ghMaybe();
+var TABS=[].slice.call(document.querySelectorAll(".tabs button"));
+function go(v){var idx=0;TABS.forEach(function(x,j){if(x.dataset.v===v){idx=j;x.classList.add("on")}else x.classList.remove("on")});
+["alerts","feed","team","src"].forEach(function(w){var s=$("v-"+w);if(s)s.hidden=w!==v});
+try{$("pill").style.setProperty("--i",idx)}catch(e){}
+try{window.scrollTo(0,0)}catch(e){}
+if(v==="alerts"||v==="feed"||v==="team")stagger($(v))}
+TABS.forEach(function(b){b.onclick=function(){buzz(8);go(b.dataset.v)}});
+try{$("pill").style.setProperty("--n",TABS.length)}catch(e){}
+$("uname").value=S.name;$("rate").value=S.rate;catChange();render();stagger($("alerts"),250);ghStat(ghInfo()?"Połączono z "+ghInfo().repo:"Nie połączono (alerty zostają tylko na tym telefonie).");ghMaybe();
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 </script>
 </body>

@@ -48,9 +48,23 @@ details.more[open] summary::before{content:"－ "}
 #toast{position:fixed;left:14px;right:14px;top:calc(10px + env(safe-area-inset-top,0px));max-width:532px;margin:0 auto;background:var(--tx);color:var(--bg);padding:13px 16px;border-radius:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:translateY(-140%);transition:.3s;z-index:9}
 #toast.show{transform:none}
 .demo{font-size:12px;color:var(--mu);text-align:center;margin-top:8px}
+
+#splash{position:fixed;inset:0;z-index:99;background:#fac038;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s}
+#splash.hide{opacity:0;visibility:hidden}
+.sp-in{text-align:center;color:#111;padding:0 20px}
+.sp-logo{height:96px;width:auto;border-radius:10px;opacity:0;transform:scale(.55) rotate(-8deg);animation:spLogo .85s cubic-bezier(.2,.9,.3,1.25) .15s forwards}
+.sp-name{font-weight:800;font-size:30px;letter-spacing:6px;margin-top:24px;opacity:0;transform:translateY(14px);animation:spUp .7s ease .8s forwards}
+.sp-line{height:3px;background:#111;width:0;margin:12px auto 0;animation:spLine .7s ease 1.2s forwards}
+.sp-sub{font-weight:700;font-size:12px;letter-spacing:3px;margin-top:12px;opacity:0;transform:translateY(8px);animation:spUp .7s ease 1.55s forwards}
+@keyframes spLogo{to{opacity:1;transform:none}}
+@keyframes spUp{to{opacity:1;transform:none}}
+@keyframes spLine{to{width:min(300px,72vw)}}
+@media (prefers-reduced-motion:reduce){.sp-logo,.sp-name,.sp-sub,.sp-line{animation-duration:.01s;animation-delay:0s}}
 </style>
 </head>
 <body>
+<div id="splash"><div class="sp-in"><img class="sp-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAAB1AQMAAAC1RNtYAAAABlBMVEX6wDgRERHpaXGAAAAAbElEQVR42mP4jwoeMDAxoAPqiNDO5FERgiIHWRlhQABDlvn///8HRkNs4ERgme8HhhoWIsxhIkLNv2Eahkxk+fQPUvD+ZSFs1x+yXMjCQCuTGWjmHgY6uhnTPRBlBXAhpHyBVkaxjJYbAy0CAOGsM06NFpqkAAAAAElFTkSuQmCC" alt=""><div class="sp-name">AKSAMIT GLOBAL</div><div class="sp-line"></div><div class="sp-sub">SPECIAL MACHINERY EXPORT</div></div></div>
+<script>(function(){var s=document.getElementById("splash");if(!s)return;try{if(sessionStorage.getItem("sp")){s.remove();return}sessionStorage.setItem("sp","1")}catch(e){}var d=false;function h(){if(d)return;d=true;s.classList.add("hide");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},700)}s.onclick=h;setTimeout(h,3000)})();</script>
 <div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAAB1AQMAAAC1RNtYAAAABlBMVEX6wDgRERHpaXGAAAAAbElEQVR42mP4jwoeMDAxoAPqiNDO5FERgiIHWRlhQABDlvn///8HRkNs4ERgme8HhhoWIsxhIkLNv2Eahkxk+fQPUvD+ZSFs1x+yXMjCQCuTGWjmHgY6uhnTPRBlBXAhpHyBVkaxjJYbAy0CAOGsM06NFpqkAAAAAElFTkSuQmCC" alt="Aksamit Global"><div><div class="bn">AKSAMIT GLOBAL</div><div class="bs">SPECIAL MACHINERY EXPORT</div></div></div>
 <p class="sub">Powiadomi Cię, gdy pojawi się koparka, silnik, auto lub część, której szukasz.</p>
 

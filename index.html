@@ -49,6 +49,9 @@ details.more[open] summary::before{content:"－ "}
 #toast.show{transform:none}
 .demo{font-size:12px;color:var(--mu);text-align:center;margin-top:8px}
 
+.lnk{display:inline-block;background:var(--ac);color:#111;font-weight:800;font-size:14px;text-decoration:none;padding:9px 14px;border-radius:12px}
+.lnk.ex{background:transparent;color:var(--tx);border:1.5px dashed var(--bd);font-weight:600}
+.tag.ch{cursor:pointer;border-style:dashed}
 #splash{position:fixed;inset:0;z-index:99;background:#fac038;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s}
 #splash.hide{opacity:0;visibility:hidden}
 .sp-in{text-align:center;color:#111;padding:0 20px}
@@ -72,7 +75,7 @@ details.more[open] summary::before{content:"－ "}
 <div class="card">
 <div class="t" style="font-size:18px">🔎 Czego szukasz?</div>
 <div class="m" style="margin-top:2px">Wszystko jest opcjonalne. Zostaw puste to, co Cię nie obchodzi.</div>
-<input type="hidden" id="cat" value=""><label>Nazwa, model lub numer części</label><input id="model" placeholder="np. CAT 320, turbosprężarka Audi A4">
+<input type="hidden" id="cat" value=""><label>Nazwa, model lub numer części</label><input id="model" placeholder="np. CAT 320, turbosprężarka Audi A4"><div class="m" style="margin-top:8px">Na próbę: <span class="tag ch" onclick="ex('CAT 320')">CAT 320</span><span class="tag ch" onclick="ex('Volvo')">Volvo</span><span class="tag ch" onclick="ex('Komatsu')">Komatsu</span><span class="tag ch" onclick="ex('koparka')">koparka</span><span class="tag ch" onclick="ex('Hitachi')">Hitachi</span></div>
 <label>Cena maks.</label><div class="sfx"><input id="price" type="number" inputmode="numeric" placeholder="np. 45000"><span>€</span></div>
 <details class="more"><summary>Więcej filtrów</summary>
 <div class="row"><div><label>Rocznik od</label><input id="year" type="number" inputmode="numeric" placeholder="2015"></div><div id="hw"><label id="hl">Przebieg / mth maks.</label><input id="hours" type="number" inputmode="numeric" placeholder="8000"></div></div>
@@ -114,14 +117,15 @@ var POOL=[
 ["Silnik Volvo D13",7400,"Holandia",2015,420000,"Truck1","Silniki"],["Silnik BMW N47 2.0d",1900,"Niemcy",2013,145000,"Mobile.de","Silniki"],["Silnik Perkins 1104",3200,"Polska",2012,90000,"OLX.pl","Silniki"],
 ["Volvo XC60 D4",18900,"Polska",2016,168000,"Otomoto","Samochody"],["VW Transporter T6",24500,"Niemcy",2018,132000,"Mobile.de","Samochody"],["Ford Ranger 2.2",21000,"Belgia",2017,155000,"Tradus","Samochody"],
 ["Turbosprężarka Audi A4 2.0 TDI",320,"Polska",2015,0,"OLX.pl","Części do aut"],["Skrzynia biegów BMW 320d",1150,"Niemcy",2014,0,"Mobile.de","Części do aut"],
-["Pompa hydrauliczna Hitachi ZX130",2400,"Włochy",2015,0,"Machineryline","Części do koparek"],["Łyżka 600 mm CAT 308",980,"Niemcy",2017,0,"Mascus","Części do koparek"],["Gąsienice gumowe JCB 8018",1450,"Belgia",2016,0,"Tradus","Części do koparek"]];
+["Pompa hydrauliczna Hitachi ZX130",2400,"Włochy",2015,0,"Machineryline","Części do koparek"],["Łyżka 600 mm CAT 308",980,"Niemcy",2017,0,"Mascus","Części do koparek"],["Gąsienice gumowe JCB 8018",1450,"Belgia",2016,0,"Tradus","Części do koparek"],
+["CAT 336 GC",78000,"Niemcy",2018,5200,"Mascus"],["Komatsu PC200-8",36000,"Polska",2014,10200,"OLX.pl"],["Volvo EC210B",33500,"Szwecja",2013,11800,"Mascus"],["Hyundai R220LC-9",44000,"Holandia",2017,6100,"Marktplaats"],["Doosan DX225LC",39000,"Francja",2016,7400,"Machineryline"],["Liebherr R 920",56000,"Niemcy",2015,9000,"Mascus"],["Kubota KX080-4",42000,"Włochy",2018,2900,"Tradus"],["CAT 320 GC",41500,"Polska",2019,4800,"Otomoto"]];
 var EX={"Silnik Volvo D13":{f:"Diesel",hp:460},"Silnik BMW N47 2.0d":{f:"Diesel",hp:143},"Silnik Perkins 1104":{f:"Diesel",hp:100},"Volvo XC60 D4":{f:"Diesel",hp:190},"VW Transporter T6":{f:"Diesel",hp:150},"Ford Ranger 2.2":{f:"Diesel",hp:160},"Turbosprężarka Audi A4 2.0 TDI":{oem:"03G253010J"},"Skrzynia biegów BMW 320d":{oem:"GS6-53DZ"},"Pompa hydrauliczna Hitachi ZX130":{oem:"9195237",st:"Nowe"},"Łyżka 600 mm CAT 308":{oem:"CAT-308-B600",st:"Nowe"},"Gąsienice gumowe JCB 8018":{oem:"JCB-8018-RT",st:"Nowe"}};
 var S={alerts:[],off:{},fav:{},del:{},name:"",rate:4.3,feed:POOL.map(function(p){return mk(p,false)})};
 try{var raw=localStorage.getItem("ka");if(raw){var o=JSON.parse(raw);S.alerts=o.alerts||[];S.off=o.off||{};S.fav=o.fav||{};S.del=o.del||{};S.name=o.name||"";S.rate=o.rate||4.3}}catch(e){}
 function save(){try{localStorage.setItem("ka",JSON.stringify({alerts:S.alerts,off:S.off,fav:S.fav,del:S.del,name:S.name,rate:S.rate}))}catch(e){}sync();ghMaybe()}
 var DB=null,UID=null,TEAM=[];
 function sync(){if(!DB||!UID)return;try{DB.doc("team/"+UID).set({name:S.name||"Bez imienia",alerts:S.alerts}).catch(function(){})}catch(e){}}
-function mk(p,n){var x=EX[p[0]]||{};return{t:p[0],p:p[1],c:p[2],y:p[3],h:p[4],s:p[5],k:p[6]||"Koparki",st:x.st||"Używane",f:x.f||"",hp:x.hp||0,oem:x.oem||"",n:n}}
+function mk(p,n){var x=EX[p[0]]||{};return{t:p[0],p:p[1],c:p[2],y:p[3],h:p[4],s:p[5],k:p[6]||"Koparki",st:x.st||"Używane",f:x.f||"",hp:x.hp||0,oem:x.oem||"",u:p[7]||"",n:n}}
 function un(k){return k==="Koparki"?"mth":k?"km":"mth/km"}
 function $(i){return document.getElementById(i)}
 function addAlert(){var m=$("model").value.trim();var cv=$("country").value.trim();if(cv&&!EUC.some(function(c){return c[0].toLowerCase()===cv.toLowerCase()})){toast("Wybierz kraj z listy");return}
@@ -137,7 +141,7 @@ return '<div class="card item"><div class="top"><div><div class="t">'+esc(a.m||a
 (a.y?'<span class="tag">od '+a.y+'</span>':'')+(a.h?'<span class="tag">do '+fmt(a.h)+' '+un(a.k)+'</span>':'')+(a.st?'<span class="tag">'+a.st+'</span>':'')+(a.f?'<span class="tag">'+a.f+'</span>':'')+(a.hp?'<span class="tag">od '+a.hp+' KM</span>':'')+(a.oem?'<span class="tag">OEM '+esc(a.oem)+'</span>':'')+'<span class="tag new">'+c+' pasuje</span></div>'+
 '<div style="display:flex;flex-direction:column;gap:6px"><button class="btn2" onclick="togAlert('+i+')">'+(a.on===false?'Wznów':'Pauza')+'</button><button class="btn2" onclick="delAlert('+i+')">Usuń</button></div></div></div>'}).join(""):'<div class="m" style="text-align:center;padding:20px">Brak alertów. Dodaj pierwszy powyżej.</div>';
 var f=S.feed.filter(function(l){return S.alerts.some(function(a){return match(l,a)})&&!S.del[kf(l)]&&(!$("favo").checked||S.fav[kf(l)])});var sk=$("sort").value;if(sk!=="n")f.sort(function(a,b){return sk==="y"?b.y-a.y:a[sk]-b[sk]});
-$("feed").innerHTML=f.length?f.map(function(l){return '<div class="card item"><div class="top"><div><div class="t">'+esc(l.t)+'</div><div class="m">'+l.k+' · '+l.c+' · '+l.s+'</div></div><div style="text-align:right"><div class="price">'+fmt(l.p)+' €</div><div class="m">≈ '+fmt(Math.round(l.p*S.rate))+' zł</div></div></div><span class="tag">'+l.y+'</span>'+(l.h?'<span class="tag">'+fmt(l.h)+' '+un(l.k)+'</span>':'')+'<span class="tag">'+l.st+'</span>'+(l.f?'<span class="tag">'+l.f+'</span>':'')+(l.hp?'<span class="tag">'+l.hp+' KM</span>':'')+(l.oem?'<span class="tag">OEM '+l.oem+'</span>':'')+(l.n?'<span class="tag new">NOWE</span>':'')+'<button class="btn2" style="float:right;margin-top:-2px" onclick="fav('+S.feed.indexOf(l)+')">'+(S.fav[kf(l)]?'⭐':'☆')+'</button><button class="btn2" style="float:right;margin:-2px 6px 0 0" onclick="delL('+S.feed.indexOf(l)+')">🗑 Usuń</button><div style="clear:both"></div></div>'}).join(""):'<div class="m" style="text-align:center;padding:20px">Nic nie pasuje. Dodaj alert lub poluzuj kryteria.</div>';
+$("feed").innerHTML=f.length?f.map(function(l){return '<div class="card item"><div class="top"><div><div class="t">'+esc(l.t)+'</div><div class="m">'+l.k+' · '+l.c+' · '+l.s+'</div></div><div style="text-align:right"><div class="price">'+fmt(l.p)+' €</div><div class="m">≈ '+fmt(Math.round(l.p*S.rate))+' zł</div></div></div><span class="tag">'+l.y+'</span>'+(l.h?'<span class="tag">'+fmt(l.h)+' '+un(l.k)+'</span>':'')+'<span class="tag">'+l.st+'</span>'+(l.f?'<span class="tag">'+l.f+'</span>':'')+(l.hp?'<span class="tag">'+l.hp+' KM</span>':'')+(l.oem?'<span class="tag">OEM '+l.oem+'</span>':'')+(l.n?'<span class="tag new">NOWE</span>':'')+'<div style="margin:10px 0 2px">'+lnk(l)+'</div><button class="btn2" style="float:right;margin-top:-2px" onclick="fav('+S.feed.indexOf(l)+')">'+(S.fav[kf(l)]?'⭐':'☆')+'</button><button class="btn2" style="float:right;margin:-2px 6px 0 0" onclick="delL('+S.feed.indexOf(l)+')">🗑 Usuń</button><div style="clear:both"></div></div>'}).join(""):'<div class="m" style="text-align:center;padding:20px">Nic nie pasuje. Dodaj alert lub poluzuj kryteria.</div>';
 renderTeam();showExp();$("srcs").innerHTML=SRC.map(function(s){return '<label class="chk" style="margin:0;color:var(--tx);font-size:16px"><input type="checkbox" '+(S.off[s]?'':'checked')+' onchange="tg(\''+s+'\')">'+s+'</label>'}).join("")}
 function catChange(){var k=$("cat").value,p=k.indexOf("Części")===0;var ph={"":"np. CAT 320, silnik Perkins, turbosprężarka","Koparki":"np. CAT 320, Volvo EC220","Silniki":"np. Perkins 1104, Volvo D13","Samochody":"np. VW Transporter","Części do aut":"np. turbosprężarka Audi A4","Części do koparek":"np. pompa hydrauliczna Hitachi"};
 $("hw").style.visibility=p?"hidden":"visible";if(p)$("hours").value="";var e=k==="Silniki"||k==="Samochody"||k==="";$("fw").style.display=e?"":"none";$("pw").style.display=e?"":"none";$("ow").style.display=(p||k==="")?"":"none";if(!e){$("fuel").value="";$("hp").value=""}if(!p&&k!=="")$("oem").value="";$("hl").textContent=k==="Koparki"?"Motogodziny maks.":k===""?"Przebieg / mth maks.":"Przebieg maks. (km)";$("hours").placeholder=k==="Koparki"?"8000":"150000";$("model").placeholder=ph[k]}
@@ -158,6 +162,10 @@ if(!w.ok)throw new Error("zapis "+w.status);
 lastSync=j;ghStat("✅ Zsynchronizowano z serwerem ("+new Date().toLocaleTimeString("pl-PL")+")")}catch(e){ghStat("⚠️ Nie udało się: "+e.message+". Sprawdź kod połączenia i internet.")}}
 function ghConnect(){var v=$("ghc").value.trim();if(!v){toast("Wklej kod połączenia");return}GH=v;if(!ghInfo()){GH="";toast("Kod ma wyglądać tak: login/repozytorium:token");return}try{localStorage.setItem("kgh",GH)}catch(e){}$("ghc").value="";lastSync="";ghStat("⏳ Łączę…");ghPush()}
 function ghOff(){GH="";try{localStorage.removeItem("kgh")}catch(e){}ghStat("Rozłączono. Alerty zostają tylko na tym telefonie.")}
+var DOM={"Mobile.de":"mobile.de","OLX.pl":"olx.pl","Otomoto":"otomoto.pl","Mascus":"mascus.com","Machineryline":"machineryline.info","Tradus":"tradus.com","Marktplaats":"marktplaats.nl","Kleyntjes":"kleyntjes.com","Truck1":"truck1.eu"};
+function ex(v){$("model").value=v;$("model").focus()}
+function lnk(l){if(l.u&&/^https:\/\//.test(l.u))return '<a class="lnk" href="'+esc(l.u)+'" target="_blank" rel="noopener">🔗 Otwórz ogłoszenie</a>';
+var d=DOM[l.s]||"";return '<a class="lnk ex" href="https://www.google.com/search?q='+encodeURIComponent(l.t+(d?" site:"+d:""))+'" target="_blank" rel="noopener">🔎 Szukaj tego na '+esc(l.s)+' (przykład)</a>'}
 function kf(l){return l.t+"|"+l.s+"|"+l.p}
 function fav(i){var k=kf(S.feed[i]);if(S.fav[k])delete S.fav[k];else S.fav[k]=1;save();render()}
 function togAlert(i){S.alerts[i].on=(S.alerts[i].on===false);save();render()}

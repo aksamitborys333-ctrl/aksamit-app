@@ -143,6 +143,7 @@ input[type=range]:focus{box-shadow:none}
 #login{position:fixed;inset:0;z-index:98;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg)}#login[hidden]{display:none}
 #login .lg{max-width:360px;width:100%;text-align:center;margin:0}
 .act{cursor:pointer}
+details.wz{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:8px}details.wz summary{font-weight:700;cursor:pointer}details.wz ol{padding-left:20px;margin:10px 0 0}details.wz li{margin-bottom:14px;line-height:1.45}details.wz code{background:var(--bg);padding:1px 5px;border-radius:5px}.lk2{display:flex;gap:8px;margin:2px 0 12px}.lk2 a{flex:1;text-align:center;text-decoration:none;padding:11px 8px;border:1.5px solid var(--bd);border-radius:14px;font-weight:700;font-size:14px;color:var(--tx)}
 </style>
 </head>
 <body>
@@ -177,7 +178,7 @@ var d=false;function h(){if(d)return;d=true;H.className+=" in";s.classList.add("
 <div class="card" id="srvc"><div class="top"><div><div class="t">📡 Z Twojego serwera</div><div class="m" id="fst">Połącz synchronizację w Ustawieniach, a prawdziwe ogłoszenia znalezione przez serwer pojawią się tutaj z linkiem prosto do ogłoszenia.</div></div><button class="btn2" onclick="ghFeed(true)">🔄 Odśwież</button></div></div>
 <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="m">Ogłoszenia pasujące do Twoich alertów</span><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn2" onclick="simulate()">Symuluj nowe</button><button class="btn2" id="clr" onclick="clearAll()">🗑 Usuń wszystkie</button></div></div>
 <div class="fcat" id="fcat"></div>
-<div class="card"><select id="sort" onchange="render()"><option value="n">Najnowsze</option><option value="p">Najtańsze</option><option value="y">Najnowszy rocznik</option><option value="h">Najmniejszy przebieg</option></select><div class="chips"><label class="cb"><input type="checkbox" id="favo" onchange="render()"><span>⭐ Ulubione</span></label><label class="cb"><input type="checkbox" id="realo" onchange="render()"><span>✅ Prawdziwe</span></label></div></div>
+<div class="card"><select id="sort" onchange="render()"><option value="r">Najtrafniejsze</option><option value="n">Najnowsze</option><option value="p">Najtańsze</option><option value="y">Najnowszy rocznik</option><option value="h">Najmniejszy przebieg</option></select><div class="chips"><label class="cb"><input type="checkbox" id="favo" onchange="render()"><span>⭐ Ulubione</span></label><label class="cb"><input type="checkbox" id="realo" onchange="render()"><span>✅ Prawdziwe</span></label></div></div>
 <div id="feed"></div>
 <div class="demo">Ogłoszenia ze znacznikiem ✅ są prawdziwe (sprawdzone 27.11) – kliknij „Otwórz ogłoszenie”. Reszta to przykłady. Nowe oferty z portali przychodzą jako powiadomienia z serwera (Ustawienia).<br><button class="btn2" style="margin-top:8px" onclick="restoreAll()">Przywróć usunięte</button></div>
 </section>
@@ -187,8 +188,15 @@ var d=false;function h(){if(d)return;d=true;H.className+=" in";s.classList.add("
 <section id="v-src" hidden>
 <div class="card"><div class="t">Profil</div><label>Twoje imię</label><input id="uname" placeholder="np. Tata, Marek" oninput="setName(this.value)"><label>Kurs EUR → PLN (ustaw ręcznie)</label><input id="rate" type="number" step="0.01" inputmode="decimal" oninput="setRate(this.value)"></div>
 <div class="card"><div class="t">Skanowane portale</div><div class="m" style="margin-bottom:6px">Włącz lub wyłącz źródła</div><div id="srcs"></div></div>
-<div class="card"><div class="t">🔄 Automatyczna synchronizacja z serwerem</div><div class="m" style="margin:4px 0 8px">Wklej raz <b>kod połączenia</b> od właściciela. Potem każdy alert, który dodasz lub usuniesz, sam trafia na serwer, a nowe ogłoszenia przychodzą jako powiadomienia (do 30 min).</div><input id="ghc" placeholder="login/repozytorium:token" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="ghConnect()">Połącz</button><button class="btn2" style="margin-top:16px" onclick="ghOff()">Rozłącz</button></div><div class="m" id="ghs" style="margin-top:10px"></div></div>
-<div class="card"><div class="t">Powiadomienia na telefon</div><div class="m" style="margin:4px 0 8px">1. Zainstaluj darmową aplikację <b>ntfy</b>. 2. Dodaj w niej temat <b id="tp"></b> (serwer ntfy.sh). Ręczne kopiowanie konfiguracji poniżej jest potrzebne tylko bez synchronizacji.</div><textarea id="exp" readonly rows="8" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:12px/1.4 ui-monospace,monospace"></textarea><button class="btn" onclick="copyExp()">Kopiuj konfigurację</button></div>
+<div class="card" id="syc"><div class="t">🔄 Synchronizacja z serwerem</div><div class="m" style="margin:4px 0 10px">Alerty z telefonu trafiają na serwer, a on co ok. 30 minut sprawdza portale i wysyła powiadomienia o nowych ogłoszeniach. Do tego potrzebny jest <b>kod połączenia</b>: jedna linijka, którą właściciel serwera robi <u>raz</u> i wysyła pracownikom prywatnie.</div><div class="m" id="ghs" style="margin-bottom:10px"></div>
+<details class="wz" open><summary>Mam kod od właściciela</summary><input id="ghc" placeholder="login/repozytorium:token" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="ghConnect()">Połącz</button><button class="btn2" style="margin-top:16px" onclick="ghOff()">Rozłącz</button></div></details>
+<details class="wz"><summary>Jestem właścicielem: skąd wziąć kod?</summary><ol>
+<li>Wpisz swój <b>login GitHub</b> i nazwę <b>repozytorium serwera</b>.<input id="gwo" placeholder="login GitHub" oninput="gwUpd()" autocomplete="off" autocapitalize="off" spellcheck="false"><input id="gwr" placeholder="repozytorium serwera, np. aksamitglobal" autocomplete="off" autocapitalize="off" spellcheck="false"></li>
+<li>Otwórz <a id="gwl" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">formularz klucza na GitHubie ↗</a>. Jest już wypełniony. W części <i>Repository access</i> wybierz <b>Only select repositories</b>, zaznacz repozytorium serwera i kliknij <b>Generate token</b>.</li>
+<li>Skopiuj klucz (zaczyna się od <code>github_pat_</code>). GitHub pokazuje go tylko raz. Wklej go tutaj:<input id="gwt" type="password" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false"></li>
+<li><button class="btn" onclick="gwBuild()">Połącz ten telefon</button><button class="btn" style="background:transparent;color:var(--tx);border:1.5px solid var(--bd);box-shadow:none" onclick="gwCopy()">📋 Kopiuj kod dla pracownika</button></li></ol>
+<div class="m">Kod pozwala zapisywać w repozytorium serwera. Wysyłaj go tylko prywatnie, nigdy publicznie. Gdy wycieknie, usuń klucz na GitHubie (Settings → Developer settings) i utwórz nowy.</div></details></div>
+<div class="card"><div class="t">Powiadomienia na telefon</div><div class="m" style="margin:4px 0 8px">1. Zainstaluj darmową aplikację <b>ntfy</b>. 2. Dodaj w niej temat <b id="tp"></b> (serwer ntfy.sh). Ręczne kopiowanie konfiguracji poniżej jest potrzebne tylko bez synchronizacji.</div><div class="lk2"><a id="ntl" href="#">📲 Dodaj w ntfy (Android)</a><a id="ntw" href="#" target="_blank" rel="noopener">🌐 Otwórz ntfy.sh</a></div><textarea id="exp" readonly rows="8" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:12px/1.4 ui-monospace,monospace"></textarea><button class="btn" onclick="copyExp()">Kopiuj konfigurację</button></div>
 </section>
 
 <div id="login" hidden><div class="card lg"><div style="font-size:46px;line-height:1.1">👋</div><div class="t" style="font-size:22px;margin-top:6px">Witaj w Aksamit Global</div><div class="m" style="margin:6px 0 14px">Napisz swoje imię. Zespół zobaczy je na liście osób.</div><input id="lname" placeholder="np. Tata, Marek" autocomplete="given-name" maxlength="30" onkeydown="if(event.key==='Enter')doLogin()"><button class="btn" onclick="doLogin()">Wejdź</button></div></div>
@@ -333,6 +341,55 @@ var XO={
 "Metso":"q:Lokotrack LT106:500:0,q:Lokotrack LT1213:600:0,q:ST2.8:280:0",
 "Powerscreen":"q:Chieftain 1400:280:0,q:Premiertrak 400X:400:0",
 "Finlay":"q:J-1175:450:0,q:C-1540:450:0"};
+function XOA(b,s){XO[b]=(XO[b]?XO[b]+",":"")+s}
+XOA("Scania","c:R 410:100:410,c:R 540:118:540,c:R 620:125:620,c:S 450:112:450,c:S 540:120:540,c:S 730:150:730,c:R 730 V8:150:730,c:G 460:105:460,c:G 500:110:500,c:P 410:100:410,c:P 450:105:450,c:L 280:80:280,h:P 410 8x4:130:410,h:G 500 8x4:140:500,h:P 360 6x4:115:360,b:P 410 8x4:130:410,z:P 250 4x2:80:250,z:L 250:80:250");
+XOA("MAN","c:TGX 18.500:110:500,c:TGX 26.510:112:510,c:TGX 18.640:130:640,c:TGS 18.480:100:480,c:TGS 26.460:105:460,h:TGS 35.470 8x4:140:470,h:TGS 41.510:150:510,b:TGS 35.440 8x4:135:440,z:TGL 12.250:60:250,z:TGL 8.180:55:180,z:TGM 15.290:72:290,z:TGM 18.340:80:340,z:TGM 26.340:100:340");
+XOA("DAF","c:XF 450:100:450,c:XF 510:112:510,c:XG 480:118:480,c:XG+ 530:125:530,c:XD 370:85:370,c:CF 400:92:400,c:CF 480:100:480,h:CF 410 8x4:130:410,h:XF 480 8x4:135:480,b:CF 440 8x4:130:440,z:LF 180:55:180,z:LF 260:70:260,z:CF 310:80:310");
+XOA("Mercedes-Benz","c:Actros 1848:108:480,c:Actros 1853:110:530,c:Actros 1860:115:600,c:Actros 1851 L:108:510,c:Actros 2545:112:450,c:Actros 1842:100:420,c:Actros 2851:118:510,h:Arocs 3240 8x4:135:400,h:Arocs 3348 6x4:130:480,b:Arocs 3243 8x4:140:430,z:Atego 818:55:180,z:Atego 1224 L:72:240,z:Atego 1530 L:80:300,z:Actros 2542:105:420,z:Unimog U 5023:110:230,z:Unimog U 4023:95:230,c:Axor 1843:85:430,c:Axor 1840:82:400,z:Axor 1829:78:290");
+XOA("Volvo Trucks","c:FH 420:100:420,c:FH 540:115:540,c:FH 13 460:105:460,c:FH16 650:140:650,c:FH16 600:130:600,c:FM 370:92:370,c:FM 460:100:460,c:FE 280:75:280,z:FE 320:80:320,z:FL 250:70:250,h:FMX 540 8x4:140:540,b:FM 410 8x4:130:410");
+XOA("Iveco","c:S-Way 570:115:570,c:S-Way 460:105:460,c:Hi-Way 460:100:460,c:Stralis 480:100:480,c:Stralis 560:108:560,h:Trakker 450 8x4:130:450,h:Trakker 500:125:500,z:Eurocargo 80E:55:190,z:Eurocargo 180E:68:280,z:Daily 35S:40:160,z:Daily 50C:45:180,z:Daily 72C:55:180");
+XOA("Renault Trucks","c:T 460:100:460,c:T High 520:108:520,c:T 430:98:430,c:Premium 460:85:460,c:Premium 450 DXi:80:450,c:Magnum 480:95:480,h:C 460 8x4:125:460,h:K 460:130:460,z:D Wide 320:80:320,z:D 240:70:240,z:Midlum 220:60:220");
+XOA("Ford Trucks","c:F-MAX 480:98:480,c:F-LINE 420:92:420,h:F-MAX 8x4:130:500");
+XOA("Tatra","h:Phoenix 8x8:150:440,h:T158 6x6:130:440,h:T815-7 6x6:130:480");
+XOA("Kamaz","h:65115:55:300,h:6520 6x4:60:400,h:43118 6x6:75:300,c:5490:80:400,c:54901:85:400");
+XOA("Mack","c:Anthem:110:455,c:Pinnacle:105:460,h:Granite:120:430,c:Granite Tractor:115:430");
+XOA("Kenworth","c:T680:115:510,c:T880:118:510,c:W900:125:565,h:T800:110:450");
+XOA("Peterbilt","c:579:115:510,c:389:130:565,h:567:112:450");
+XOA("Freightliner","c:Cascadia:112:505,c:Coronado:118:505,z:M2 106:85:350");
+XOA("International","c:LT:105:455,c:LoneStar:112:450,z:MV Series:80:300,h:HX:100:420");
+XOA("Isuzu","z:N-Series NPR:35:150,z:N-Series NQR:42:190,z:F-Series FTR:55:240,z:F-Series FVR:65:270,z:Forward:70:280");
+XOA("Mitsubishi Fuso","z:Canter 3C15:35:150,z:Canter 7C18:40:175,z:Fighter:60:260,z:Super Great:90:380");
+XOA("Hino","z:300:38:150,z:500 FD:58:240,z:700:95:380");
+XOA("Sisu","c:Polar:120:560,h:Polar 8x4:135:560");
+XOA("Fliegl","n:ASS Wywrotka:42:0,n:Zamknięta ASS:30:0,n:SDS Wywrotka:46:0");
+XOA("Feldbinder","n:Cysterna KIP:55:0,n:Cysterna EUT:60:0");
+XOA("Kässbohrer","n:SCS Firanka:36:0,n:K.SHG Platforma:30:0");
+XOA("Lamberet","n:SR2 Chłodnia:75:0");
+XOA("Chereau","n:Chłodnia 3 osie:72:0");
+XOA("Schwarzmüller","n:Wywrotka:45:0,n:Platforma:30:0,n:Niskopodwoziowa:70:0");
+XOA("Humbaur","n:Przyczepa HA:5:0,n:Przyczepa Tandem Skrzyniowa:7:0");
+XOA("Müller-Mitteltal","n:Niskopodwoziowa:85:0,n:Platforma rozsuwana:60:0");
+XOA("Tirsan","n:Firanka:30:0,n:Wywrotka:36:0");
+XOA("Lecitrailer","n:Firanka:34:0,n:Platforma:28:0");
+XOA("Hüffermann","n:Wywrotka:46:0,n:Hakowiec HAKO:50:0");
+XOA("Pezzaioli","n:Niskopodwoziowa:80:0");
+XOA("Terex","a:AC 40:280:0,a:Demag AC 100-4L:450:0,a:Demag AC 160-5:650:0");
+XOA("Demag","a:AC 55-3:350:0,a:AC 250-5:900:0");
+XOA("Manitowoc","a:GMK 5250L:800:0");
+XOA("Palfinger","a:PK 12002 HDS:120:0,a:PK 23500 HDS:180:0,a:PK 36002 HDS:250:0");
+XOA("Hiab","a:XS 144 HDS:90:0,a:X-HiPro 258 HDS:200:0");
+XOA("Fassi","a:F155 HDS:70:0,a:F275 HDS:120:0,a:F545 HDS:220:0");
+XOA("Toyota","f:8FD25:35:0,f:8FG30:38:0,f:Traigo 48:32:0,f:BT Reflex RRE:28:0,f:BT Levio LWE:8:0");
+XOA("Manitou","f:MI 25:35:0,f:M 26-4:60:0");
+XOA("Mitsubishi","f:FD25:32:0,f:FB20:28:0");
+XOA("Doosan","f:D30S:32:0,f:B20X:28:0");
+XOA("Clark","f:C30:32:0");
+XOA("Hangcha","f:CPCD30:20:0,f:CPD20:15:0");
+XOA("Kalmar","f:DCG 160:140:0,f:DRG 420:350:0");
+XOA("Cat Lift Trucks","f:DP30N:33:0,f:EP20:26:0");
+XOA("Dingli","e:JCPT1412DC:25:0,e:BA20J:45:0");
+XOA("Snorkel","e:S2770:50:0,e:TB 42:150:0");
+
 var PORTALS=["OLX.pl","Otomoto","sprzedajemy.pl","Mascus","Machineryline","Mobile.de","Tradus","Marktplaats","Kleyntjes","Truck1","Machineseeker","Truckscout24","Landwirt.com","Autoline","eBay"];
 var OPENP={};
 var CB={
@@ -388,6 +445,50 @@ CA("DS","DS 3 28,DS 7 40");
 CA("Lancia","Ypsilon 15");
 CA("Infiniti","Q50 42,QX70 60");
 CA("Ram","1500 55,2500 70");
+CA("Audi","RS3 Sportback 65,RS3 Sedan 68,RS4 Avant 95,RS5 Coupe 100,RS5 Sportback 105,RS7 Sportback 140,RSQ3 70,RSQ8 150,S1 30,S4 Avant 70,S5 Sportback 75,S6 Avant 100,S7 Sportback 105,S8 130,SQ2 50,SQ5 70,SQ7 110,SQ8 120,TT RS 75,TTS 55,R8 V10 190,e-tron GT 110,RS e-tron GT 150,Q4 e-tron 55,Q8 e-tron 90,A3 Sportback 35,A3 Limousine 34,A3 Cabrio 40,A4 Avant 50,A6 Avant 65,A6 Allroad 80,A7 Sportback 80,Q5 Sportback 60,Q3 Sportback 45,A2 12");
+CA("BMW","M2 75,M3 Touring 100,M4 Competition 100,M4 Cabrio 105,M5 Competition 140,M6 Gran Coupe 125,M8 Competition 170,X3 M 105,X4 M 110,X5 M 140,X6 M 145,X5 xDrive30d 90,X7 xDrive40i 120,Z4 50,Z3 30,1M 50,M135i 55,M140i 60,M235i 60,M240i 65,M340i 75,M440i 80,M550i 120,i4 M50 80,i5 70,i7 130,iX3 75,iX1 55,120d 38,125i 42,220d Gran Coupe 42,320i 40,330i 50,340i 60,420d 45,430i 50,520i 55,530e 65,540i 75,640d 90,740d 105,840i 110,X1 xDrive 45,X2 M35i 60,X3 xDrive20d 60,X5 xDrive40d 95,X6 xDrive30d 95");
+CA("Mercedes","A 35 AMG 55,A 45 AMG 75,A 200 36,A 220 40,B 200 40,C 43 AMG 80,C 63 AMG 120,C 200 50,C 300 60,CLA 35 AMG 60,CLA 220 45,CLS 53 AMG 110,CLS 350 75,E 53 AMG 115,E 63 AMG 150,E 200 60,E 400 d 80,GLA 35 AMG 60,GLB 250 55,GLC 43 AMG 85,GLC 63 AMG 120,GLC 300 62,GLE 53 AMG 115,GLE 63 AMG 150,GLE 350 d 90,GLS 450 120,GLS 63 AMG 190,G 500 140,G 63 AMG 200,AMG GT 140,AMG GT 63 S 190,SL 55 AMG 150,SLK 55 AMG 60,SLC 43 AMG 70,S 400 d 110,S 500 130,S 63 AMG 190,Maybach S 580 220,EQA 50,EQB 55,EQC 80,EQE 85,EQS 115,V 300 d 65,Marco Polo 70,Sprinter 519 60,Vito 114 40,X-Class 45,ML 350 55,GL 350 70");
+CA("Volkswagen","Golf GTI 40,Golf R 48,Golf GTD 38,Golf Variant 30,Golf Sportsvan 28,Golf Alltrack 36,Golf Plus 24,Polo GTI 28,Scirocco 30,Passat Variant 42,Passat Alltrack 48,CC 35,Tiguan Allspace 44,Tiguan R 58,Touareg R 100,T-Roc R 45,ID.3 38,ID.5 50,ID.7 56,ID. Buzz 65,Transporter T5 40,Transporter T6.1 48,Multivan T7 60,Caravelle 55,Caddy Cargo 28,Crafter 35 45,Amarok V6 55,Beetle 22,Jetta 25,Lupo 10,Fox 10,Phaeton 70");
+CA("Ford","Focus RS 50,Focus ST 35,Focus Turnier 26,Fiesta ST 28,Mustang Mach-E 60,Mustang GT 60,Kuga PHEV 40,Ranger Raptor 55,Ranger Wildtrak 48,Transit L3H2 42,Transit Courier 24,Fusion 15,B-Max 17,C-Max 25,Ka 12,Explorer 65,F-150 60,Bronco 55,Maverick 35");
+CA("Toyota","Land Cruiser 150 55,Land Cruiser 250 70,Land Cruiser 300 85,Hilux Invincible 48,RAV4 Hybrid 42,Corolla Touring Sports 28,Yaris Cross 28,GR Yaris 45,GR86 35,Supra 65,Aygo X 18,Corolla Cross 32,bZ4X 50,Highlander 55,Sienna 55,Tundra 60,Tacoma 45,4Runner 55");
+CA("Porsche","911 Carrera 140,911 Turbo S 230,911 GT3 RS 260,Cayenne Coupe 110,Cayenne Turbo 160,Macan GTS 95,Macan S 80,Panamera 4S 120,Taycan Turbo 160,Taycan 4S 110,718 Boxster 70,718 GT4 110");
+CA("Skoda","Octavia RS 38,Octavia Combi 30,Superb Combi 40,Fabia Combi 20,Kodiaq RS 55,Enyaq iV 45,Karoq Sportline 34,Yeti 22,Octavia Scout 38");
+CA("Seat","Leon Cupra 38,Leon FR 28,Ibiza FR 22,Leon ST 26");
+CA("Cupra","Formentor VZ 48,Ateca 38");
+CA("Opel","Astra OPC 30,Insignia OPC 50,Corsa OPC 25,Astra Sports Tourer 26,Vivaro-e 42,Crossland 22");
+CA("Hyundai","i30 N 38,Kona N 45,Ioniq 5 50,Ioniq 6 52,Tucson Hybrid 38,Bayon 20,i20 N 30");
+CA("Kia","EV6 55,EV9 75,Ceed GT 32,Proceed 30,Sportage Hybrid 38,Niro EV 40");
+CA("Renault","Clio RS 25,Megane RS 40,Megane E-Tech 40,Austral 35,Trafic Furgon 36,Espace 38,Koleos 33,Talisman 30");
+CA("Nissan","GT-R 120,370Z 40,Ariya 48,Qashqai e-Power 36");
+CA("Mazda","MX-30 33,CX-5 Skyactiv 33,RX-8 25");
+CA("Honda","Civic Type R 48,NSX 150,Jazz Hybrid 24,HR-V Hybrid 32");
+CA("Subaru","WRX STI 40,Impreza 24,XV 30,BRZ 32,Levorg 36");
+CA("Mitsubishi","Lancer Evolution 50,Outlander PHEV 45,L200 Double Cab 38");
+CA("Land Rover","Defender 110 70,Defender 90 62,Range Rover Velar 70,Discovery 5 65,Range Rover Evoque 55");
+CA("Jeep","Wrangler Rubicon 65,Grand Cherokee L 70");
+CA("Volvo","XC60 Recharge 60,V60 Cross Country 50,S60 Recharge 50,EX30 38,EX90 90,C40 50,XC90 T8 80");
+CA("Tesla","Model 3 Performance 55,Model Y Long Range 58,Model S Plaid 120,Model X Plaid 125,Cybertruck 100");
+CA("Mini","John Cooper Works 40,Cooper S 28,Countryman JCW 45,Cooper SE 32");
+CA("Fiat","500e 27,500X 22,Abarth 595 22,Abarth 695 28,Ducato Maxi 40");
+CA("Alfa Romeo","Giulia Quadrifoglio 90,Stelvio Quadrifoglio 100,4C 70,Giulietta QV 35");
+CA("Peugeot","208 GTi 25,308 GT 32,e-208 32,e-2008 35,3008 Hybrid 45,508 SW 40");
+CA("Citroën","Berlingo XL 30,C5 X 38,Ami 8,Jumper L3H2 38,Dispatch 35");
+CA("Dodge","Challenger 55,Charger 55,Durango 55");
+CA("Cadillac","Escalade 100,CTS 40,XT5 55");
+CA("GMC","Sierra 60,Yukon 70");
+CA("Lincoln","Navigator 100");
+CA("Bentley","Continental GT 220,Bentayga 230,Flying Spur 230");
+CA("Lamborghini","Huracán 220,Urus 250,Aventador 400");
+CA("Ferrari","488 GTB 250,F8 Tributo 280,Roma 220,812 Superfast 350,California 180");
+CA("Aston Martin","Vantage 150,DB11 200,DBX 200");
+CA("McLaren","570S 180,720S 260");
+CA("Rolls-Royce","Ghost 320,Cullinan 350,Wraith 300");
+CA("Lotus","Elise 50,Evora 90,Emira 100");
+CA("Genesis","G70 45,G80 60,GV70 55");
+CA("BYD","Atto 3 38,Seal 48,Han 60,Dolphin 28");
+CA("Polestar","Polestar 2 50,Polestar 3 80");
+CA("Lynk & Co","01 45");
+
 
 var XP=[["Pompa hydrauliczna",1800,9000],["Silnik hydrauliczny jazdy",1500,7000],["Łyżka kopiąca",400,3500],["Łyżka skarpowa",350,2500],["Gąsienice gumowe (komplet)",900,6000],["Gąsienice stalowe (komplet)",2500,14000],["Siłownik wysięgnika",600,3500],["Szybkozłącze hydrauliczne",700,5500],["Młot hydrauliczny",1500,18000],["Rototilt",5000,22000],["Kabina operatora",1800,9000],["Sprężarka klimatyzacji",300,900],["Zestaw uszczelnień siłownika",60,400],["Rolki jezdne (komplet)",500,3000],["Koło napędowe",400,2500],["Rozdzielacz hydrauliczny",1200,6500],["Chwytak hydrauliczny",900,7500],["Wiertnica do gruntu",1500,9000]];
 var CP=[["Turbosprężarka",300,1400],["Skrzynia biegów",900,3500],["Alternator",120,420],["Rozrusznik",110,380],["Reflektor LED (para)",350,1600],["Zderzak przedni",150,700],["Lampa tylna",90,450],["Pompa wtryskowa",350,1500],["Wtryskiwacze (komplet)",400,1800],["Chłodnica",80,350],["Sprężarka klimatyzacji",150,550],["Koło dwumasowe + sprzęgło",300,900],["Felgi alu 18\" (komplet)",300,1200],["Półoś",90,380],["Fotel kierowcy",150,700],["Maska",120,600],["Katalizator",150,900],["Pompa ABS",120,520]];
@@ -448,7 +549,7 @@ var n=1+(R()<0.5?1:0);for(var i=0;i<n;i++){var m=ms[Math.floor(R()*ms.length)],a
 var price=rnd((pt[1]+(pt[2]-pt[1])*Math.min(1,m[2]/120000))*(0.8+R()*0.4)*(nw?1.5:1),10);
 push([pt[0]+" "+br+" "+m[1],price,c,2026-a,0,srcFor(c,R,"p"),"Części do ciężarówek","",0,"","",{st:nw?"Nowe":"Używane",oem:oem()},pt[0]+" "+br+" "+m[1]])}})});
 mach.forEach(function(m){if("gkmlw".indexOf(m[3])<0)return;xPart(m,XP[0]);xPart(m,XP[2]);if("gm".indexOf(m[3])>-1)xPart(m,XP[4])});
-cars.forEach(function(c){for(var k=0;k<4;k++)carPart(c,CP[Math.floor(R()*CP.length)])});
+cars.forEach(function(c){var ev=/Tesla|e-tron|ID\.|EQ[ABCES]|Taycan|Leaf|Zoe|Ioniq|EV[69]|Polestar|BYD|Model [3SXY]|Ariya|Mach-E|bZ4X|Cybertruck|Spring|Born|Enyaq|Niro EV|Cooper SE|500e|Ami|iX|i[3457]\b/.test(c[0]+" "+c[1]);if(!ev)carPart(c,CP[0]);carPart(c,CP[1]);for(var k=0;k<3;k++)carPart(c,CP[2+Math.floor(R()*(CP.length-2))])});
 mach.forEach(function(m,ix){if(ix%4)return;var c=ctry(),ps=(m[2]<4&&m[3]==="m"?15000:FC[m[3]])*m[2];
 push([TY[m[3]]+" "+m[0]+" "+m[1],rnd(ps*(0.96+R()*0.1),500),c,2026,0,srcFor(c,R,"x"),"Koparki","",0,"","",{f:"Diesel",hp:Math.min(800,Math.max(15,Math.round((m[2]*7+25)/5)*5)),st:"Nowe"},m[0]+" "+m[1]])});
 for(var q=out.length-1;q>0;q--){var z=Math.floor(R()*(q+1)),tmp=out[q];out[q]=out[z];out[z]=tmp}
@@ -493,25 +594,35 @@ var DB=null,UID=null,TEAM=[];
 function sync(){if(!DB||!UID)return;try{DB.doc("team/"+UID).set({name:S.name||"Bez imienia",alerts:S.alerts}).catch(function(){})}catch(e){}}
 var KW=null;
 function kwl(){return KW||(KW=[[/koparka|minikoparka|koparko/,"excavator bagger"],[/ladowarka/,"loader lader"],[/spycharka/,"dozer bulldozer"],[/rownia/,"grader"],[/wozidlo/,"dumper"],[/walec/,"roller"],[/ciagnik siodlowy|wywrotka|betoniarka|samochod ciezarowy|naczepa/,"ciezarowka ciezarowa tir lkw truck"],[/naczepa/,"przyczepa trailer"],[/wozek widlowy/,"widlak widlowy forklift"],[/dzwig/,"zuraw crane"],[/podnosnik koszowy/,"zwyzka platforma"],[/rozkladarka/,"asfalt paver"],[/frezarka/,"asfalt walcarka"],[/kruszarka/,"crusher"]])}
-function kw(t,k){var KW=kwl(),s=(k==="Koparki"?" maszyna budowlana":"")+(k==="Ciężarówki"?" ciezarowka ciezarowa tir lkw truck":"")+(k==="Części do ciężarówek"?" czesci do ciezarowek ciezarowki tir lkw truck":k==="Części do aut"?" czesci do aut samochodow samochodowe":k==="Części do koparek"?" czesci do koparek maszyn budowlanych":"");for(var i=0;i<KW.length;i++)if(KW[i][0].test(t))s+=" "+KW[i][1];return s}
+function kw(t,k){var KW=kwl(),s=(k==="Koparki"?" maszyna maszyny budowlana sprzet budowlany ciezki sprzet":"")+(k==="Ciężarówki"?" ciezarowka ciezarowa ciezarowki tir lkw truck ciezki sprzet":"")+(k==="Części do ciężarówek"?" czesci do ciezarowek ciezarowki tir lkw truck":k==="Części do aut"?" czesci do aut samochodow samochodowe":k==="Części do koparek"?" czesci do koparek maszyn budowlanych":"");for(var i=0;i<KW.length;i++)if(KW[i][0].test(t))s+=" "+KW[i][1];return s}
 function mk(p,n){var x=p[11]||EX[p[0]]||{};return{t:p[0],tn:nz(p[0])+kw(nz(p[0]),p[6]),qm:p[12]||p[0],p:p[8]?Math.round(p[1]/4.3):p[1],pl:p[8]?p[1]:0,c:p[2],y:p[3],h:p[4],s:p[5],k:p[6]||"Koparki",st:x.st||"Używane",f:x.f||"",hp:x.hp||0,oem:x.oem||"",u:p[7]||"",lc:p[9]||"",nt:p[10]||"",im:/^https:\/\//i.test(p[13]||"")?String(p[13]):"",n:n}}
 function eur(l){return l.pl?l.pl/S.rate:l.p}
 function pr(l){return (!l.p&&!l.pl)?'cena w ogłoszeniu':l.pl?fmt(l.pl)+' zł':fmt(l.p)+' €'}
 var POP="",AN=0;
 function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
-function un(k){return k==="Koparki"?"mth":k?"km":"mth/km"}
+function un(k){return k==="Koparki"?"mth":(k&&k!=="Ciężki")?"km":"mth/km"}
 function $(i){return document.getElementById(i)}
 function addAlert(){var m=$("model").value.trim();var cv=$("country").value.trim();if(cv&&!EUC.some(function(c){return c[0].toLowerCase()===cv.toLowerCase()})){toast("Wybierz kraj z listy");return}
 S.alerts.push({k:$("cat").value,m:m,p:+$("price").value||0,y:+$("year").value||0,h:+$("hours").value||0,c:(EUC.filter(function(c){return c[0].toLowerCase()===cv.toLowerCase()})[0]||[""])[0],st:$("st").value,f:$("fuel").value,hp:+$("hp").value||0,oem:$("oem").value.trim()});
 ["model","price","year","hours","hp","oem","country","st","fuel"].forEach(function(i){$(i).value=""});$("cat").value="";catChange();catChips();syncP();save();render();stagger($("alerts"));buzz(15);var na2=S.alerts[S.alerts.length-1],cn=S.feed.filter(function(l){return match(l,na2)}).length;toast(cn?"Alert dodany ✓ pasuje: "+cn:"Alert dodany ✓ brak przykładów, serwer poszuka na portalach")}
 function delAlert(i){S.alerts.splice(i,1);save();render()}
-function tkm(t,x){if(x.length>1||!/[a-z0-9]/.test(x)){if(t.indexOf(x)>-1||(SY[x]&&t.indexOf(SY[x])>-1))return true;if(x.length>=3&&/[a-z]/.test(x)&&/[0-9]/.test(x)){var c=TCC[t]||(TCC[t]=t.replace(/[^a-z0-9]/g,""));return c.indexOf(x)>-1}return false}return new RegExp("(^|[^a-z0-9])"+x+"([^a-z0-9]|[0-9]|$)|[0-9]"+x+"([^a-z]|$)").test(t)}
+var QW={},QWN=-1,BRP="caterpillar,volkswagen,mitsubishi,mercedes,jungheinrich,komatsu,liebherr,hitachi,kobelco,hyundai,porsche,renault,peugeot,citroen,toyota,takeuchi,manitou,scania,bobcat,kubota,yanmar,doosan,develon,volvo,skoda,iveco,jaguar,suzuki,subaru,nissan,mazda,honda,tesla,lexus,dacia,isuzu,terex,audi,opel,ford,seat,fiat,jeep,mini,kia,bmw,man,daf,jcb,vw,cat".split(",");
+function qw(m){if(QWN!==S.feed.length){QW={};QWN=S.feed.length}var k=String(m||""),r=QW[k];if(r)return r;var out=[];nz(k).split(/\s+/).filter(Boolean).forEach(function(x){
+if(x.length<5||BRP.indexOf(x)>-1){out.push(x);return}
+for(var i=0;i<BRP.length;i++){var b=BRP[i];if(x.length>b.length&&x.indexOf(b)===0){var rest=x.slice(b.length);
+if(rest.length>=2||/[0-9]/.test(rest)){if(!S.feed.some(function(l){return tkm(l.tn||nz(l.t),x)})){out.push(b);out.push(rest);return}}break}}
+out.push(x)});return QW[k]=out}
+function relScore(l){var t=l.tn||nz(l.t),best=0;S.alerts.forEach(function(a){if(a.on===false||!match(l,a))return;var m=qw(a.m||"").join(" "),s=1;
+if(m){var tt=" "+t.replace(/[^a-z0-9]+/g," ")+" ",mm=" "+m.replace(/[^a-z0-9]+/g," ").trim()+" ";
+if(tt.indexOf(mm)>-1)s=4;else{var cm=m.replace(/[^a-z0-9]/g,"");if(cm&&t.replace(/[^a-z0-9]/g,"").indexOf(cm)>-1)s=3;else{var ws=mm.trim().split(" "),n=0;ws.forEach(function(x){if(tt.indexOf(" "+x)>-1)n++});s=1+2*n/ws.length}}}
+if(s>best)best=s});return best*10+(l.u?50:0)+((l.y||2000)-2000)*0.05}
+function tkm(t,x){if(x.length>1||!/[a-z0-9]/.test(x)){if(t.indexOf(x)>-1||(SY[x]&&t.indexOf(SY[x])>-1))return true;if((x.length>=3&&/[a-z]/.test(x)&&/[0-9]/.test(x))||x.length>=6){var c=TCC[t]||(TCC[t]=t.replace(/[^a-z0-9]/g,""));return c.indexOf(x)>-1}return false}return new RegExp("(^|[^a-z0-9])"+x+"([^a-z0-9]|[0-9]|$)|[0-9]"+x+"([^a-z]|$)"+(/[0-9]/.test(x)?"|[a-z]"+x+"([^a-z0-9]|$)":"")).test(t)}
 var TCC={};
-function match(l,a){var w=nz(a.m).split(/\s+/).filter(Boolean);var t=l.tn||nz(l.t);
-return a.on!==false&&(!a.k||grp(l)===a.k)&&w.every(function(x){return tkm(t,x)})&&(!a.p||eur(l)<=a.p)&&(!a.y||l.y>=a.y)&&(!a.h||l.h<=a.h)&&(!a.c||l.c===a.c)&&(!a.st||l.st===a.st)&&(!a.f||l.f===a.f)&&(!a.hp||l.hp>=a.hp)&&(!a.oem||(l.oem||"").toLowerCase().replace(/[\s-]/g,"").indexOf(a.oem.toLowerCase().replace(/[\s-]/g,""))>-1)&&!S.off[l.s]}
+function match(l,a){var w=qw(a.m);var t=l.tn||nz(l.t);
+return a.on!==false&&inCat(l,a.k)&&w.every(function(x){return tkm(t,x)})&&(!a.p||eur(l)<=a.p)&&(!a.y||l.y>=a.y)&&(!a.h||l.h<=a.h)&&(!a.c||l.c===a.c)&&(!a.st||l.st===a.st)&&(!a.f||l.f===a.f)&&(!a.hp||l.hp>=a.hp)&&(!a.oem||(l.oem||"").toLowerCase().replace(/[\s-]/g,"").indexOf(a.oem.toLowerCase().replace(/[\s-]/g,""))>-1)&&!S.off[l.s]}
 function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")}
 function inFeed(l){return (l.srv||S.alerts.some(function(a){return match(l,a)}))&&!S.del[kf(l)]}
-function shown(l){return inFeed(l)&&(!CF||grp(l)===CF)&&(!$("favo").checked||S.fav[kf(l)])&&(!$("realo").checked||!!l.u)}
+function shown(l){return inFeed(l)&&inCat(l,CF)&&(!$("favo").checked||S.fav[kf(l)])&&(!$("realo").checked||!!l.u)}
 function empty(ic,tt,tx,extra){return '<div class="empty"><div class="ei">'+ic+'</div><div class="et">'+tt+'</div><div class="m">'+tx+'</div>'+(extra||'')+'</div>'}
 var ICO={exc:'<svg viewBox="0 0 48 48"><rect x="5" y="34" width="24" height="8" rx="4"/><path d="M9 34v-7h16v7M12 27v-8h8l3 8M23 24l9-12 8 6M40 18l-3 14M37 32l5 3-6 3z"/></svg>',
 trk:'<svg viewBox="0 0 48 48"><rect x="3" y="12" width="25" height="20" rx="1"/><path d="M28 32V21h8l6 6v5M3 32h39"/><circle cx="12" cy="36" r="4"/><circle cx="35" cy="36" r="4"/></svg>',
@@ -524,18 +635,21 @@ if(k==="Samochody")s=ICO.car;else if(k==="Silniki")s=ICO.eng;else if(k.indexOf("
 return '<div class="th" title="Ilustracja. Zdjęcie pojawia się w prawdziwych ogłoszeniach." aria-hidden="true">'+s+'</div>'}
 function pic(l){if(!l.im)return"";var im='<img class="pic" src="'+esc(l.im)+'" alt="'+esc(l.t)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var a=this.parentNode;if(a&&a.remove)a.remove()">';
 return '<a class="pica" '+(l.u&&/^https:\/\//.test(l.u)?'href="'+esc(l.u)+'" target="_blank" rel="noopener"':'')+'>'+im+'</a>'}
-var CATS=[["","Wszystko"],["Koparki","🏗️ Maszyny"],["Ciężarówki","🚛 Ciężarówki"],["Samochody","🚗 Auta"],["Części","🔧 Części"],["Silniki","⚙️ Silniki"]];
+var CATS=[["","Wszystko"],["Ciężki","🚜 Ciężki sprzęt"],["Koparki","🏗️ Maszyny"],["Ciężarówki","🚛 Ciężarówki"],["Samochody","🚗 Auta"],["Części","🔧 Części"],["Silniki","⚙️ Silniki"]];
 var CF="";var ROOMOK=true;
 function grp(l){var k=l.k||"";return k.indexOf("Części")===0?"Części":k}
+function inCat(l,k){if(!k)return true;var g=grp(l);return k==="Ciężki"?(g==="Koparki"||g==="Ciężarówki"):g===k}
+function kl(k){return k==="Koparki"?"Maszyny":k==="Ciężki"?"Ciężki sprzęt":k}
 function setCF(v){CF=v;render();buzz(6)}
 function setCat(v){$("cat").value=v;catChange();catChips();buzz(6)}
 function catChips(){var c=$("catc");if(c)c.innerHTML=CATS.map(function(x){return '<span class="tag ch'+(($("cat").value||"")===x[0]?' sel':'')+'" onclick="setCat(\''+x[0]+'\')">'+x[1]+'</span>'}).join("")}
-function renderFc(all){var cc={};all.forEach(function(l){var g=grp(l);cc[g]=(cc[g]||0)+1});var e=$("fcat");if(e)e.innerHTML=CATS.map(function(x){var n=x[0]===""?all.length:(cc[x[0]]||0);return '<span class="tag ch'+(CF===x[0]?' sel':'')+'" onclick="setCF(\''+x[0]+'\')">'+x[1]+'<b>'+n+'</b></span>'}).join("")}
+function renderFc(all){var cc={};all.forEach(function(l){var g=grp(l);cc[g]=(cc[g]||0)+1});var e=$("fcat");if(e)e.innerHTML=CATS.map(function(x){var n=x[0]===""?all.length:x[0]==="Ciężki"?(cc["Koparki"]||0)+(cc["Ciężarówki"]||0):(cc[x[0]]||0);return '<span class="tag ch'+(CF===x[0]?' sel':'')+'" onclick="setCF(\''+x[0]+'\')">'+x[1]+'<b>'+n+'</b></span>'}).join("")}
 function doLogin(){var v=$("lname").value.trim();if(!v){toast("Wpisz imię");return}$("uname").value=v;setName(v);if(!ROOMOK)selfAct();$("login").hidden=true;buzz(15);go("alerts");toast("Cześć, "+v+" 👋")}
 function needLogin(){if(!S.name){var l=$("login");if(l)l.hidden=false;try{setTimeout(function(){try{$("lname").focus()}catch(e){}},900)}catch(e){}}try{$("act").onclick=function(){go("team")}}catch(e){}}
 function selfAct(){var b=$("act");if(b){b.style.display="";b.textContent="🟢 Aktywni: 1"}var a=$("actl");if(a)a.innerHTML='🟢 Teraz online: <span class="tag">'+esc((S.name||"Ty")+" (Ty)")+'</span>'}
-function similar(){var a=S.alerts.filter(function(x){return x.on!==false})[0]||S.alerts[0];if(!a)return"";var w=nz(a.m||"").split(/\s+/).filter(function(x){return x.length>1});if(!w.length)return"";
-var sc=[];S.feed.forEach(function(l){if(S.del[kf(l)]||(a.k&&grp(l)!==a.k))return;var t=l.tn||nz(l.t),n=0;w.forEach(function(x){if(tkm(t,x))n++});if(n)sc.push([n,l])});
+function similar(){var a=S.alerts.filter(function(x){return x.on!==false})[0]||S.alerts[0];if(!a)return"";var w=qw(a.m||"").filter(function(x){return x.length>1});if(!w.length)return"";
+var pw=w.map(function(x){var p=x.replace(/[0-9].*$/,"").replace(/[^a-z]/g,"");return p.length>=2&&p!==x?new RegExp("(^|[^a-z0-9])"+p+"[0-9]"):null});
+var sc=[];S.feed.forEach(function(l){if(S.del[kf(l)]||!inCat(l,a.k))return;var t=l.tn||nz(l.t),n=0;w.forEach(function(x,i){if(tkm(t,x))n+=3;else if(pw[i]&&pw[i].test(t))n+=1});if(n)sc.push([n,l])});
 if(!sc.length)return"";sc.sort(function(p,q){return q[0]-p[0]||q[1].y-p[1].y});var top=sc.slice(0,6).map(function(p){return p[1]});
 return '<div class="m" style="margin:16px 2px 8px;font-weight:700;color:var(--tx)">Podobne w przykładach ('+esc(w.join(" "))+')</div>'+top.map(card).join("")}
 function card(l){var i=S.feed.indexOf(l),k=kf(l);var sub=(!l.p&&!l.pl)?'':l.pl?'≈ '+fmt(Math.round(l.pl/S.rate))+' €':'≈ '+fmt(Math.round(l.p*S.rate))+' zł';
@@ -544,15 +658,15 @@ function hv(l){return l.h||1e12}
 function render(){
 $("alerts").innerHTML=S.alerts.length?S.alerts.map(function(a,i){var c=S.feed.filter(function(l){return match(l,a)}).length;
 return '<div class="card item"><div class="top"><div><div class="t">'+esc(a.m||a.oem||'Wszystko')+'</div><div class="m">'+(a.p?'do '+fmt(a.p)+' €':'dowolna cena')+' · '+(a.c||'Europa')+'</div>'+
-(a.k?'<span class="tag">'+(a.k==="Koparki"?"Maszyny":a.k)+'</span>':'')+(a.y?'<span class="tag">od '+a.y+'</span>':'')+(a.h?'<span class="tag">do '+fmt(a.h)+' '+un(a.k)+'</span>':'')+(a.st?'<span class="tag">'+a.st+'</span>':'')+(a.f?'<span class="tag">'+a.f+'</span>':'')+(a.hp?'<span class="tag">od '+a.hp+' KM</span>':'')+(a.oem?'<span class="tag">OEM '+esc(a.oem)+'</span>':'')+'<span class="tag new">'+c+' pasuje</span></div>'+
+(a.k?'<span class="tag">'+kl(a.k)+'</span>':'')+(a.y?'<span class="tag">od '+a.y+'</span>':'')+(a.h?'<span class="tag">do '+fmt(a.h)+' '+un(a.k)+'</span>':'')+(a.st?'<span class="tag">'+a.st+'</span>':'')+(a.f?'<span class="tag">'+a.f+'</span>':'')+(a.hp?'<span class="tag">od '+a.hp+' KM</span>':'')+(a.oem?'<span class="tag">OEM '+esc(a.oem)+'</span>':'')+'<span class="tag new">'+c+' pasuje</span></div>'+
 '<div style="display:flex;flex-direction:column;gap:6px"><button class="btn2" onclick="togAlert('+i+')">'+(a.on===false?'Wznów':'Pauza')+'</button><button class="btn2" onclick="delAlert('+i+')">Usuń</button></div></div>'+portalBox(a,i)+'</div>'}).join(""):empty('🔔','Nie masz jeszcze alertów','Wpisz model powyżej albo dodaj od razu jeden z nich:','<div><span class="tag ch" onclick="quick(\'CAT 320\')">＋ CAT 320</span><span class="tag ch" onclick="quick(\'Komatsu\')">＋ Komatsu</span><span class="tag ch" onclick="quick(\'Volvo\')">＋ Volvo</span><span class="tag ch" onclick="quick(\'JCB\')">＋ JCB</span><span class="tag ch" onclick="quick(\'koparka\')">＋ koparka</span></div><button class="btn" onclick="demoStart()">⚡ Dodaj 3 alerty na próbę</button>');
-var sig=JSON.stringify(S.alerts)+$("sort").value+$("favo").checked+$("realo").checked+CF;if(sig!==LK){LK=sig;LIM=20}var all=S.feed.filter(inFeed);var f=S.feed.filter(shown);var sk=$("sort").value;if(sk==="y"||sk==="p"||sk==="h")f.sort(function(a,b){return sk==="y"?b.y-a.y:sk==="p"?eur(a)-eur(b):hv(a)-hv(b)});
+var sig=JSON.stringify(S.alerts)+$("sort").value+$("favo").checked+$("realo").checked+CF;if(sig!==LK){LK=sig;LIM=20}var all=S.feed.filter(inFeed);var f=S.feed.filter(shown);var sk=$("sort").value;if(sk==="r"){var rk=new Map();f.forEach(function(l){rk.set(l,relScore(l))});f.sort(function(a,b){return rk.get(b)-rk.get(a)})}else if(sk==="y"||sk==="p"||sk==="h")f.sort(function(a,b){return sk==="y"?b.y-a.y:sk==="p"?eur(a)-eur(b):hv(a)-hv(b)});
 renderFc(all);$("feed").innerHTML=f.length?f.slice(0,LIM).map(card).join("")+moreBtn(f.length):(!S.alerts.length&&!all.length?empty('🚜','Najpierw dodaj alert','Ogłoszenia pojawią się tu, gdy coś będzie pasować do Twoich wyszukiwań.','<button class="btn" onclick="go(\'alerts\')">＋ Dodaj alert</button>'):(all.length?empty('⭐','Nic tu nie ma przy tych filtrach','Zmień kategorię albo wyłącz filtr „Ulubione” lub „Prawdziwe”.'):empty('🔍','Nic nie pasuje w przykładach','Serwer i tak będzie tego szukał na prawdziwych portalach. Możesz też od razu otworzyć wyszukiwanie:',portals(firstQ()))+similar()));
-cnt("s1",S.alerts.length);cnt("s2",CF?all.filter(function(l){return grp(l)===CF}).length:all.length);cnt("s3",S.feed.filter(function(l){return S.fav[kf(l)]}).length);
+cnt("s1",S.alerts.length);cnt("s2",CF?all.filter(function(l){return inCat(l,CF)}).length:all.length);cnt("s3",S.feed.filter(function(l){return S.fav[kf(l)]}).length);
 try{var bg=$("bf");bg.textContent=all.length>99?"99+":String(all.length);if(all.length)bg.classList.add("on");else bg.classList.remove("on")}catch(e){}
 renderTeam();showExp();$("srcs").innerHTML=SRC.map(function(s){return '<label class="chk" style="margin:0;color:var(--tx);font-size:16px"><input type="checkbox" '+(S.off[s]?'':'checked')+' onchange="tg(\''+s+'\')">'+s+'</label>'}).join("")}
-function catChange(){var k=$("cat").value,p=k.indexOf("Części")===0;var ph={"":"np. CAT 320, silnik Perkins, turbosprężarka","Koparki":"np. CAT 320, Volvo EC220","Silniki":"np. Perkins 1104, Volvo D13","Samochody":"np. VW Transporter","Części do aut":"np. turbosprężarka Audi A4","Części":"np. turbosprężarka Scania, pompa Hitachi","Ciężarówki":"np. Scania R 450, DAF XF","Części do ciężarówek":"np. skrzynia biegów Scania R 450","Części do koparek":"np. pompa hydrauliczna Hitachi"};
-$("hw").style.visibility=p?"hidden":"visible";if(p)$("hours").value="";var e=k==="Silniki"||k==="Samochody"||k==="Ciężarówki"||k==="";$("fw").style.display=e?"":"none";$("pw").style.display=e?"":"none";$("ow").style.display=(p||k==="")?"":"none";if(!e){$("fuel").value="";$("hp").value=""}if(!p&&k!=="")$("oem").value="";$("hl").textContent=k==="Koparki"?"Motogodziny maks.":k===""?"Przebieg / mth maks.":"Przebieg maks. (km)";$("hours").placeholder=k==="Koparki"?"8000":"150000";$("model").placeholder=ph[k]}
+function catChange(){var k=$("cat").value,p=k.indexOf("Części")===0;var ph={"":"np. CAT 320, silnik Perkins, turbosprężarka","Ciężki":"np. CAT 320, Scania R 450, wywrotka","Koparki":"np. CAT 320, Volvo EC220","Silniki":"np. Perkins 1104, Volvo D13","Samochody":"np. VW Transporter","Części do aut":"np. turbosprężarka Audi A4","Części":"np. turbosprężarka Scania, pompa Hitachi","Ciężarówki":"np. Scania R 450, DAF XF","Części do ciężarówek":"np. skrzynia biegów Scania R 450","Części do koparek":"np. pompa hydrauliczna Hitachi"};
+$("hw").style.visibility=p?"hidden":"visible";if(p)$("hours").value="";var e=k==="Silniki"||k==="Samochody"||k==="Ciężarówki"||k==="Ciężki"||k==="";$("fw").style.display=e?"":"none";$("pw").style.display=e?"":"none";$("ow").style.display=(p||k==="")?"":"none";if(!e){$("fuel").value="";$("hp").value=""}if(!p&&k!=="")$("oem").value="";$("hl").textContent=k==="Koparki"?"Motogodziny maks.":(k===""||k==="Ciężki")?"Przebieg / mth maks.":"Przebieg maks. (km)";$("hours").placeholder=k==="Koparki"?"8000":"150000";$("model").placeholder=ph[k]}
 function delL(i){var l=S.feed[i];if(!l)return;var fin=function(){S.del[kf(l)]=1;save();render();toast("Ogłoszenie usunięte")};var el=$("c"+i);buzz(12);if(el&&el.classList){el.classList.add("out");setTimeout(fin,260)}else fin()}
 var cT=0;function clearAll(){var b=$("clr");if(!cT){cT=setTimeout(function(){cT=0;b.textContent="🗑 Usuń wszystkie"},3000);b.textContent="Na pewno? Kliknij ponownie";return}clearTimeout(cT);cT=0;b.textContent="🗑 Usuń wszystkie";var n=0;S.feed.forEach(function(l){if(shown(l)){S.del[kf(l)]=1;n++}});
 var kids=$("feed").children||[];for(var i=0;i<kids.length;i++)if(kids[i].classList)kids[i].classList.add("out");buzz(20);setTimeout(function(){save();render();toast(n?"Usunięto ogłoszenia: "+n:"Nie ma czego usuwać")},n?280:0)}
@@ -571,6 +685,15 @@ if(!w.ok)throw new Error("zapis "+w.status);
 lastSync=j;try{ghTeam()}catch(e){}ghStat("✅ Zsynchronizowano z serwerem ("+new Date().toLocaleTimeString("pl-PL")+")")}catch(e){ghStat("⚠️ Nie udało się: "+e.message+". Sprawdź kod połączenia i internet.")}}
 function ghConnect(){var v=$("ghc").value.trim();if(!v){toast("Wklej kod połączenia");return}GH=v;if(!ghInfo()){GH="";toast("Kod ma wyglądać tak: login/repozytorium:token");return}try{localStorage.setItem("kgh",GH)}catch(e){}$("ghc").value="";lastSync="";ghStat("⏳ Łączę…");ghPush()}
 function ghOff(){GH="";try{localStorage.removeItem("kgh")}catch(e){}ghStat("Rozłączono. Alerty zostają tylko na tym telefonie.")}
+function gwUpd(){var o=($("gwo").value||"").trim().replace(/[^A-Za-z0-9-]/g,""),a=$("gwl");if(a)a.href="https://github.com/settings/personal-access-tokens/new?name="+encodeURIComponent("Aksamit Global")+"&description="+encodeURIComponent("Alerty i powiadomienia Aksamit Global")+(o?"&target_name="+encodeURIComponent(o):"")+"&expires_in=366&contents=write"}
+function gwBuild(){var o=$("gwo").value.trim(),r=$("gwr").value.trim().replace(/^.*\//,""),t=$("gwt").value.trim();
+if(!/^[A-Za-z0-9-]{1,39}$/.test(o)){toast("Wpisz login GitHub");return}
+if(!/^[A-Za-z0-9._-]{1,100}$/.test(r)){toast("Wpisz nazwę repozytorium");return}
+if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(t)){toast("Klucz ma zaczynać się od github_pat_");return}
+$("ghc").value=o+"/"+r+":"+t;$("gwt").value="";ghConnect()}
+function gwCopy(){if(!ghInfo()){toast("Najpierw połącz ten telefon");return}var done=function(){toast("Skopiowano. Wyślij pracownikowi prywatnie")};try{navigator.clipboard.writeText(GH).then(done,function(){toast("Nie udało się skopiować")})}catch(e){toast("Nie udało się skopiować")}}
+try{var gi0=ghInfo();if(gi0)ghStat("🔗 Połączono z repozytorium "+gi0.repo);gwUpd()}catch(e){}
+
 var FX={EUR:1,GBP:1.15,CHF:1.05,USD:0.92,SEK:0.09,DKK:0.134,NOK:0.085,CZK:0.04,HUF:0.0025};
 var SRVF=[];try{SRVF=JSON.parse(localStorage.getItem("kfd")||"[]");if(!Array.isArray(SRVF))SRVF=[]}catch(e){SRVF=[]}
 function mkSrv(x,isNew){var cur=String(x.cur||"EUR").toUpperCase(),pl=cur==="PLN",p=+x.price||0,e=pl?0:Math.round(p*(FX[cur]||1));
@@ -632,7 +755,7 @@ function renderTeam(){$("tinfo").textContent=DB||TEAM.length?"Każdy wpisuje ale
 $("team").innerHTML=TEAM.length?TEAM.map(function(m){var me=m.id===UID;return '<div class="card"><div class="t">'+esc(String(m.name||"Bez imienia"))+(me?' (Ty)':'')+'</div>'+(m.ts?'<div class="m" style="margin-bottom:6px">'+(Date.now()-m.ts<864e5?'🟢 ':'⚪ ')+'aktywność: '+new Date(m.ts).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+'</div>':'')+(m.alerts.length?m.alerts.map(function(a){return '<div class="chk" style="display:block"><b>'+esc(String(a.m||a.oem||"Wszystko"))+'</b> <span class="m">'+esc(String(a.k||""))+(a.p?' · do '+fmt(+a.p||0)+' €':'')+(a.on===false?' · ⏸':'')+'</span></div>'}).join(""):'<div class="m">Brak alertów</div>')+'</div>'}).join(""):empty("👥","Nikt jeszcze nie dodał alertów","Gdy ktoś z zespołu doda alert, zobaczysz go tutaj.")}
 function topic(){var t="";try{t=localStorage.getItem("kt")||""}catch(e){}if(!t){t="aksamit-"+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6);try{localStorage.setItem("kt",t)}catch(e){}}return t}
 function expJson(){return JSON.stringify({name:S.name||"Bez imienia",topic:topic(),alerts:S.alerts.filter(function(a){return a.on!==false}).map(function(a){return{category:a.k||"",query:a.m||"",max_price_eur:a.p||0,min_year:a.y||0,max_hours_or_km:a.h||0,country:a.c||"",country_code:((EUC.filter(function(c){return c[0]===a.c})[0])||["",""])[1],condition:a.st||"",fuel:a.f||"",min_hp:a.hp||0,oem:a.oem||""}})},null,2)}
-function showExp(){$("exp").value=expJson();$("tp").textContent=topic()}
+function showExp(){var t=topic();$("exp").value=expJson();$("tp").textContent=t;try{var a=$("ntl"),b=$("ntw");if(a)a.href="ntfy://ntfy.sh/"+t+"?display="+encodeURIComponent("Aksamit Global");if(b)b.href="https://ntfy.sh/"+t}catch(e){}}
 function copyExp(){showExp();var e=$("exp");e.select();var ok=function(){toast("Skopiowano ✓")};try{navigator.clipboard.writeText(e.value).then(ok,function(){try{document.execCommand("copy");ok()}catch(x){toast("Zaznacz tekst i skopiuj")}})}catch(x){try{document.execCommand("copy");ok()}catch(y){toast("Zaznacz tekst i skopiuj")}}}
 var EUC=[["Albania","AL"],["Andora","AD"],["Austria","AT"],["Białoruś","BY"],["Belgia","BE"],["Bośnia i Hercegowina","BA"],["Bułgaria","BG"],["Chorwacja","HR"],["Cypr","CY"],["Czarnogóra","ME"],["Czechy","CZ"],["Dania","DK"],["Estonia","EE"],["Finlandia","FI"],["Francja","FR"],["Grecja","GR"],["Hiszpania","ES"],["Holandia","NL"],["Irlandia","IE"],["Islandia","IS"],["Kosowo","XK"],["Liechtenstein","LI"],["Litwa","LT"],["Luksemburg","LU"],["Łotwa","LV"],["Macedonia Północna","MK"],["Malta","MT"],["Mołdawia","MD"],["Monako","MC"],["Niemcy","DE"],["Norwegia","NO"],["Polska","PL"],["Portugalia","PT"],["Rumunia","RO"],["San Marino","SM"],["Serbia","RS"],["Słowacja","SK"],["Słowenia","SI"],["Szwajcaria","CH"],["Szwecja","SE"],["Turcja","TR"],["Ukraina","UA"],["Watykan","VA"],["Węgry","HU"],["Wielka Brytania","GB"],["Włochy","IT"]];
 $("cl").innerHTML=EUC.map(function(c){return '<option value="'+c[0]+'">'}).join("");

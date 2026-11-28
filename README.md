@@ -1,7 +1,7 @@
 # Aksamit Global - aplikacja na telefon (koszt: 0 zł)
 
 Samodzielna wersja: otwiera się zwykłym linkiem, bez konta Claude, ma ikonę i działa też bez internetu.
-Alerty zapisują się na telefonie każdej osoby osobno (bez zakładki Zespół). W Ustawieniach można wkleić „kod połączenia” (od właściciela serwera), a wtedy alerty same synchronizują się z serwerem powiadomień, bez ręcznego kopiowania.
+Alerty zapisują się na telefonie każdej osoby osobno. W Ustawieniach → „Synchronizacja z serwerem” pracownik wkleja „kod połączenia” od właściciela (jedna linijka `login/repozytorium:token`), a właściciel ma tam krótki kreator: wpisuje login i repozytorium, otwiera gotowy formularz klucza na GitHubie, wkleja klucz i przyciskiem „Kopiuj kod dla pracownika” dostaje kod do wysłania prywatnie. Dalej alerty same synchronizują się z serwerem powiadomień.
 
 ## Wgranie (ok. 5 minut)
 1. Na github.com załóż **nowe publiczne** repozytorium, np. `aksamit`. Ma być osobne od repozytorium serwera, bo darmowe GitHub Pages wymagają publicznego, a w serwerze są Twoje tematy powiadomień. W tej aplikacji nie ma żadnych haseł ani kluczy.
